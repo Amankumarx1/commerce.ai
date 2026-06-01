@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Commerce League & Institutional Leaderboards - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-trophy text-gradient"></i> Commerce League & Institutional Leaderboards</h1>
+        <p>Compete in weekly accounting challenges, climb the national commerce rankings, unlock achievement badges, and earn verified fintech certificates.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Your League Tier</h3>
+            <h2>Diamond <span style="font-size: 1rem; color: var(--info);"><i class="bx bxs-hot"></i> Tier 1</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-diamond"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>National Rank</h3>
+            <h2>#{{ my_rank }} <span style="font-size: 1rem; color: var(--success);"><i class="bx bx-up-arrow-alt"></i> 1</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-globe"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Achievement Badges</h3>
+            <h2>18 <span style="font-size: 1rem; color: var(--warning);">Unlocked</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-medal"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Verified Certificates</h3>
+            <h2>3 <span style="font-size: 1rem; color: var(--accent-primary);">Fintech Edu</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: var(--accent-glow);"><i class="bx bx-certification"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4" style="grid-template-columns: 1.5fr 1fr !important; gap: 24px;">
+    <!-- National Leaderboard -->
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ol text-gradient"></i> National Commerce League Rankings</h3>
+            <span class="badge badge-primary">Weekly Reset in 2 Days</span>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student / Learner</th>
+                        <th>Institution</th>
+                        <th>Accuracy</th>
+                        <th>Total XP</th>
+                        <th>Badge</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in leaderboard %}
+                    <tr {% if item.is_current %}style="background: rgba(99, 102, 241, 0.1); border-left: 3px solid var(--accent-primary);"{% endif %}>
+                        <td style="font-weight: 800; {% if item.rank == 1 %}color: var(--warning);{% elif item.rank == 2 %}color: var(--success);{% endif %}">#{{ item.rank }}</td>
+                        <td style="font-weight: 700; {% if item.is_current %}color: var(--accent-primary);{% endif %}">{{ item.name }} {% if item.is_current %}(You){% endif %}</td>
+                        <td>APS College of Commerce</td>
+                        <td>{{ item.accuracy }}%</td>
+                        <td style="font-weight: 700; color: var(--accent-primary);">{{ "{:,}".format(item.xp) }} XP</td>
+                        <td>
+                            {% if item.rank == 1 %}
+                                <span class="badge badge-warning"><i class="bx bxs-crown"></i> Champion</span>
+                            {% elif item.rank == 2 %}
+                                <span class="badge badge-success"><i class="bx bxs-star"></i> Elite</span>
+                            {% else %}
+                                <span class="badge badge-info"><i class="bx bxs-hot"></i> Pro</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Achievement Badges & Certificates -->
+    <div class="glass-card slide-up" style="animation-delay: 0.2s; display: flex; flex-direction: column;">
+        <h3 class="mb-3"><i class="bx bx-award text-gradient"></i> Unlocked Achievements & Certificates</h3>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; max-height: 380px;">
+            <div class="flex-between p-3" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div class="flex-center gap-3">
+                    <div class="avatar" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(16, 185, 129, 0.2); color: var(--success); font-size: 1.8rem; display: flex; align-items: center; justify-content: center;"><i class="bx bx-check-double"></i></div>
+                    <div>
+                        <h4 style="font-size: 1rem; margin-bottom: 2px;">Flawless Ledger Master</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Balanced 20 consecutive T-accounts without a single error.</p>
+                    </div>
+                </div>
+                <span class="badge badge-success">+500 XP</span>
+            </div>
+            <div class="flex-between p-3" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div class="flex-center gap-3">
+                    <div class="avatar" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(99, 102, 241, 0.2); color: var(--accent-primary); font-size: 1.8rem; display: flex; align-items: center; justify-content: center;"><i class="bx bx-certification"></i></div>
+                    <div>
+                        <h4 style="font-size: 1rem; margin-bottom: 2px;">Fintech Accounting Specialist</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Completed all core Journal, Ledger, and Final Accounts modules.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="window.print()" style="padding: 4px 12px; font-size: 0.8rem;"><i class="bx bx-download"></i> Certificate</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

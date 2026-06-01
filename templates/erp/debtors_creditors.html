@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Debtors & Creditors Management - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-group text-gradient"></i> Debtors & Creditors Management</h1>
+        <p>Manage accounts receivable, accounts payable, aging analysis, outstanding invoices, and automated payment follow-ups.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Total Receivables (Debtors)</h3>
+            <h2>₹4,50,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-trending-up"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Total Payables (Creditors)</h3>
+            <h2>₹2,10,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.15);"><i class="bx bx-trending-down"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Overdue Receivables (>30 Days)</h3>
+            <h2>₹85,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-alarm-exclamation"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Net Working Capital</h3>
+            <h2>₹2,40,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-wallet"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> Accounts Receivable Aging Schedule</h3>
+            <button class="btn btn-primary" onclick="showToast('Payment Reminder sent to overdue debtors via WhatsApp & Email!', 'success')"><i class="bx bx-bell"></i> Send Overdue Reminders</button>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Customer / Debtor</th>
+                        <th>Invoice No</th>
+                        <th>Invoice Date</th>
+                        <th>Total Amount</th>
+                        <th>Due Date</th>
+                        <th>Aging Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600;">Acme Corp</td>
+                        <td>INV-2026-001</td>
+                        <td>10-Apr-2026</td>
+                        <td>₹85,000</td>
+                        <td>10-May-2026</td>
+                        <td><span class="badge badge-danger">6 Days Overdue</span></td>
+                        <td><button class="btn btn-secondary" onclick="showToast('Payment received & posted!', 'success')" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-rupee"></i> Collect</button></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Global Logistics</td>
+                        <td>INV-2026-004</td>
+                        <td>01-May-2026</td>
+                        <td>₹3,65,000</td>
+                        <td>01-Jun-2026</td>
+                        <td><span class="badge badge-success">Not Due</span></td>
+                        <td><button class="btn btn-secondary" onclick="showToast('Payment received & posted!', 'success')" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-rupee"></i> Collect</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Credit Advisor</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--warning); border-radius: var(--radius-sm);">
+            <strong style="color: var(--warning);">AI Credit Risk Alert:</strong><br>
+            Acme Corp frequently exceeds the 30-day credit period. AI recommends restricting further credit sales until Invoice INV-2026-001 is realized.
+        </div>
+    </div>
+</div>
+{% endblock %}

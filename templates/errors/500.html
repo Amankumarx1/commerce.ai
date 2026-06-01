@@ -1,0 +1,8 @@
+{% extends 'layouts/error-layout.html' %}
+{% block title %}Server Error - Accounts.AI{% endblock %}
+{% block error_content %}
+<h1 style="font-size: 6rem; color: var(--danger); margin-bottom: 0;">500</h1>
+<h2 class="mb-3">Internal Server Error</h2>
+<p style="color: var(--text-secondary); margin-bottom: 24px;">Our AI accounting engine encountered an unexpected anomaly while balancing your request. Our engineers have been notified.</p>
+<a href="/" class="btn btn-primary"><i class="bx bx-home"></i> Return to Dashboard</a>
+{% endblock %}

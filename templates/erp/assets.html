@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Asset Management & Depreciation - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-buildings text-gradient"></i> Asset Management & Depreciation Ledger</h1>
+        <p>Maintain fixed asset registers, automate Straight Line (SLM) & Written Down Value (WDV) depreciation calculations, and track asset impairments.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Gross Fixed Assets</h3>
+            <h2>₹25,00,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-building"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Accumulated Depreciation</h3>
+            <h2>₹4,50,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-trending-down"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Net Book Value (NBV)</h3>
+            <h2>₹20,50,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-line-chart"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Depreciation Method</h3>
+            <h2>WDV (15%)</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: var(--accent-glow);"><i class="bx bx-cog"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> Fixed Asset Register & Depreciation Schedule</h3>
+            <button class="btn btn-primary" onclick="showToast('Depreciation Journal Voucher JV-2026-DEP posted successfully!', 'success')"><i class="bx bx-calculator"></i> Post Annual Depreciation</button>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Asset ID</th>
+                        <th>Asset Description</th>
+                        <th>Purchase Date</th>
+                        <th>Original Cost</th>
+                        <th>Rate (%)</th>
+                        <th>Depr. FY25-26</th>
+                        <th>Net Book Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AST-001</td>
+                        <td style="font-weight: 600;">Factory Machinery Alpha</td>
+                        <td>01-Apr-2024</td>
+                        <td>₹15,00,000</td>
+                        <td>15% (WDV)</td>
+                        <td>₹1,91,250</td>
+                        <td>₹10,83,750</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>AST-002</td>
+                        <td style="font-weight: 600;">Office IT Server Infrastructure</td>
+                        <td>01-Apr-2025</td>
+                        <td>₹10,00,000</td>
+                        <td>20% (SLM)</td>
+                        <td>₹2,00,000</td>
+                        <td>₹8,00,000</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Asset Advisor</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--info); border-radius: var(--radius-sm);">
+            <strong style="color: var(--info);">AI Tax Audit Note:</strong><br>
+            Under Section 32 of the Income Tax Act, IT Server Infrastructure qualifies for 40% accelerated depreciation. AI recommends switching AST-002 to WDV for optimal corporate tax savings.
+        </div>
+    </div>
+</div>
+{% endblock %}

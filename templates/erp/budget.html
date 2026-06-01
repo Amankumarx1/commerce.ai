@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Budget Planning & Variance Analysis - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-chart text-gradient"></i> Budget Planning & Variance Analysis</h1>
+        <p>Set departmental budgets, track actual spending against allocations, analyze variance (Favorable/Adverse), and forecast cash flow.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Total Allocated Budget</h3>
+            <h2>₹50,00,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-wallet"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Actual Expenditure (YTD)</h3>
+            <h2>₹42,30,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-bar-chart"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Net Variance</h3>
+            <h2>₹7,70,000 <span style="font-size: 1rem; color: var(--success);">(Favorable)</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-trending-up"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Departments Exceeding Budget</h3>
+            <h2>1 <span style="font-size: 1rem; color: var(--danger);">Marketing</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.15);"><i class="bx bx-error"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-slider text-gradient"></i> Departmental Budget Allocation vs Actuals</h3>
+            <button class="btn btn-primary" onclick="showToast('Revised budget allocations saved!', 'success')"><i class="bx bx-save"></i> Save Revised Budget</button>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Allocated Budget (₹)</th>
+                        <th>Actual Spend (₹)</th>
+                        <th>Variance (₹)</th>
+                        <th>Variance Status</th>
+                        <th>Utilization (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600;">Engineering & R&D</td>
+                        <td>₹25,00,000</td>
+                        <td>₹21,00,000</td>
+                        <td>₹4,00,000</td>
+                        <td><span class="badge badge-success">Favorable</span></td>
+                        <td>84%</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Marketing & Advertising</td>
+                        <td>₹10,00,000</td>
+                        <td>₹11,50,000</td>
+                        <td>-₹1,50,000</td>
+                        <td><span class="badge badge-danger">Adverse</span></td>
+                        <td>115%</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Operations & Admin</td>
+                        <td>₹15,00,000</td>
+                        <td>₹9,80,000</td>
+                        <td>₹5,20,000</td>
+                        <td><span class="badge badge-success">Favorable</span></td>
+                        <td>65%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Budget Advisor</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--warning); border-radius: var(--radius-sm);">
+            <strong style="color: var(--warning);">AI Variance Insight:</strong><br>
+            Marketing expenditure exceeded allocations due to an unbudgeted customer acquisition campaign in Q3. AI recommends reallocating ₹2,00,000 from Operations & Admin surplus to cover the Marketing deficit without increasing overall company expenditure.
+        </div>
+    </div>
+</div>
+{% endblock %}

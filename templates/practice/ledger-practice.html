@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Ledger Practice Set - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-check-square text-gradient"></i> Ledger Posting Practice Set</h1>
+        <p>Master T-account balancing, debit/credit posting mechanics, and closing balance extraction.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Left Column / Main Area: Ledger Balancer & Quiz -->
+    <div style="display: flex; flex-direction: column; gap: 32px;">
+        
+        <!-- Part 1: Interactive T-Account Balancing Practice -->
+        <div class="glass-card slide-up">
+            <div class="flex-between mb-3">
+                <div>
+                    <span class="badge badge-primary mb-1">Practical Exercise</span>
+                    <h3><i class="bx bx-table text-gradient"></i> Interactive T-Account Balancer</h3>
+                </div>
+                <button id="calculate-ledger-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-calculator"></i> Balance Account</button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px;">
+                Practice balancing the Cash Account below. Modify the debit or credit figures, then click "Balance Account" to extract the closing c/d balance.
+            </p>
+
+            <div class="t-account-container mb-3">
+                <div class="t-account-header">Cash Account (Practice Ledger)</div>
+                
+                <!-- Debit Side -->
+                <div class="t-side t-side-dr">
+                    <div class="t-title"><span>Dr. (Receipts)</span><span>Amount (₹)</span></div>
+                    <div class="t-row"><span>To Balance b/d</span><input type="number" class="form-control dr-amount text-right" value="250000" style="width: 120px; padding:6px 10px;" min="0" step="0.01"></div>
+                    <div class="t-row"><span>To Sales A/c</span><input type="number" class="form-control dr-amount text-right" value="120000" style="width: 120px; padding:6px 10px;" min="0" step="0.01"></div>
+                    <div class="t-row"><span>To Commission A/c</span><input type="number" class="form-control dr-amount text-right" value="15000" style="width: 120px; padding:6px 10px;" min="0" step="0.01"></div>
+                    <div class="t-total"><span>Total</span><span id="ledger-dr-total">₹0.00</span></div>
+                </div>
+
+                <!-- Credit Side -->
+                <div class="t-side">
+                    <div class="t-title"><span>Cr. (Payments)</span><span>Amount (₹)</span></div>
+                    <div class="t-row"><span>By Purchases A/c</span><input type="number" class="form-control cr-amount text-right" value="95000" style="width: 120px; padding:6px 10px;" min="0" step="0.01"></div>
+                    <div class="t-row"><span>By Salary A/c</span><input type="number" class="form-control cr-amount text-right" value="40000" style="width: 120px; padding:6px 10px;" min="0" step="0.01"></div>
+                    <div class="t-row"><span>By Rent A/c</span><input type="number" class="form-control cr-amount text-right" value="25000" style="width: 120px; padding:6px 10px;" min="0" step="0.01"></div>
+                    <div class="t-total"><span>Total</span><span id="ledger-cr-total">₹0.00</span></div>
+                </div>
+            </div>
+
+            <div class="flex-between" style="background: var(--bg-primary); padding: 16px 24px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <span style="font-weight: 600;">Extracted Balance:</span>
+                <div id="ledger-closing-balance"><span class="badge badge-info">Click "Balance Account" above</span></div>
+            </div>
+        </div>
+
+        <!-- Part 2: Interactive MCQ Theory Quiz -->
+        <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+            <div class="mb-3">
+                <span class="badge badge-info mb-1">Theory Assessment</span>
+                <h3><i class="bx bx-question-mark text-gradient"></i> Ledger Posting Knowledge Check</h3>
+            </div>
+            
+            <form id="quiz-form">
+                {% for q in questions %}
+                <div class="question-card mb-4 p-3" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                    <h4 class="mb-2">{{ loop.index }}. {{ q.question_text }}</h4>
+                    <div class="options-grid" style="display: flex; flex-direction: column; gap: 8px;">
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="A" required>
+                            <span>A) {{ q.option_a }}</span>
+                        </label>
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="B">
+                            <span>B) {{ q.option_b }}</span>
+                        </label>
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="C">
+                            <span>C) {{ q.option_c }}</span>
+                        </label>
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="D">
+                            <span>D) {{ q.option_d }}</span>
+                        </label>
+                    </div>
+                    <div class="explanation mt-2" id="exp_{{ q.id }}" style="display: none; padding: 10px; background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success); border-radius: var(--radius-sm); font-size: 0.9rem;">
+                        <strong>Explanation:</strong> {{ q.explanation }}
+                    </div>
+                </div>
+                {% else %}
+                <p style="color: var(--text-secondary);">No questions available for this practice set yet.</p>
+                {% endfor %}
+
+                {% if questions %}
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-check-double"></i> Submit Practice Quiz</button>
+                {% endif %}
+            </form>
+
+            <div id="quiz-result" class="mt-4 p-3 text-center slide-up" style="display: none; background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <h3 class="mb-1">Quiz Score: <span id="score-text" class="text-gradient">0%</span></h3>
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">Your progress has been recorded successfully!</p>
+                <a href="{{ url_for('reports_page') }}" class="btn btn-secondary"><i class="bx bx-bar-chart"></i> View My Reports</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: AI Help & Rules Summary -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+            <h3 class="mb-2"><i class="bx bx-bulb text-gradient"></i> Balancing Tips</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary);">
+                <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--warning);">
+                    <strong>c/d vs b/d:</strong> "c/d" (carried down) is the closing figure placed on the shorter side to balance the account. "b/d" (brought down) is the opening balance for the next period.
+                </div>
+                <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--success);">
+                    <strong>Normal Balances:</strong> Assets and Expenses normally have Debit balances. Liabilities, Capital, and Revenues have Credit balances.
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+            <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Quiz Assistant</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Confused by a ledger posting or quiz question? Ask the AI Tutor for a detailed breakdown of the accounting principles involved!</p>
+            <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+        </div>
+    </div>
+</div>
+
+<!-- Load Ledger JS -->
+<script src="{{ url_for('static', filename='js/ledger.js') }}"></script>
+
+<script>
+document.getElementById('quiz-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    let correctCount = 0;
+    const questionsData = {{ questions|tojson }};
+
+    questionsData.forEach(q => {
+        const selected = formData.get(`q_${q.id}`);
+        const expDiv = document.getElementById(`exp_${q.id}`);
+        if (expDiv) expDiv.style.display = 'block';
+
+        if (selected === q.correct_option) {
+            correctCount++;
+        }
+    });
+
+    const score = Math.round((correctCount / questionsData.length) * 100);
+    document.getElementById('score-text').innerText = `${score}%`;
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('quiz-form').querySelector('button[type="submit"]').disabled = true;
+
+    // Submit progress to API
+    try {
+        await fetch('/api/practice/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ module_name: 'Ledger Practice Set', score })
+        });
+        showToast("Practice set submitted and progress recorded!", "success");
+    } catch (err) {
+        showToast("Error recording progress.", "danger");
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Audit & Rectification Center - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-shield-quarter text-gradient"></i> Audit & Rectification Center</h1>
+        <p>Identify ledger accounting errors, post rectification journal entries, track suspense accounts, and ensure compliance with GAAP & IFRS standards.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Trial Balance Status</h3>
+            <h2>Mismatched</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.15);"><i class="bx bx-error-alt"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Suspense A/c Balance</h3>
+            <h2>₹12,500 <span style="font-size: 1rem; color: var(--warning);">(Dr)</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-question-mark"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Detected Anomalies</h3>
+            <h2>3 <span style="font-size: 1rem; color: var(--info);">Pending Review</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-search-alt"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Audit Score</h3>
+            <h2>88/100</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-check-shield"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> AI Detected Accounting Anomalies & Rectification</h3>
+            <button class="btn btn-primary" onclick="showToast('All rectification journal entries posted successfully!', 'success')"><i class="bx bx-check-double"></i> Post All Rectifications</button>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Anomaly ID</th>
+                        <th>Error Description</th>
+                        <th>Error Type</th>
+                        <th>Suspense Impact</th>
+                        <th>Suggested Rectification Entry</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ERR-101</td>
+                        <td style="font-weight: 600;">Purchase of Office Furniture ₹25,000 wrongly debited to Purchases A/c</td>
+                        <td>Error of Principle</td>
+                        <td>None (Tallied)</td>
+                        <td style="font-family: var(--font-body); font-size: 0.85rem;">Office Furniture A/c Dr. ₹25,000<br>To Purchases A/c ₹25,000</td>
+                        <td><button class="btn btn-secondary" onclick="showToast('Rectified!', 'success')" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-check"></i> Rectify</button></td>
+                    </tr>
+                    <tr>
+                        <td>ERR-102</td>
+                        <td style="font-weight: 600;">Sales Book undercast by ₹12,500</td>
+                        <td>Error of Casting</td>
+                        <td>₹12,500 Dr in Suspense</td>
+                        <td style="font-family: var(--font-body); font-size: 0.85rem;">Suspense A/c Dr. ₹12,500<br>To Sales A/c ₹12,500</td>
+                        <td><button class="btn btn-secondary" onclick="showToast('Rectified!', 'success')" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-check"></i> Rectify</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Auditor</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--warning); border-radius: var(--radius-sm);">
+            <strong style="color: var(--warning);">AI Audit Recommendation:</strong><br>
+            Posting the suggested rectification entries will clear the Suspense A/c balance entirely and restore mathematical accuracy to the Trial Balance. Net Profit will increase by ₹37,500 (₹25k Purchases reversal + ₹12.5k Sales undercast correction).
+        </div>
+    </div>
+</div>
+{% endblock %}

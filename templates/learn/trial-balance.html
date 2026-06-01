@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Learn Trial Balance - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-select-multiple text-gradient"></i> Trial Balance & Error Detection</h1>
+        <p>A Trial Balance is a statement prepared to check the mathematical accuracy of ledger account balances.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Interactive Trial Balance Worksheet -->
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-check text-gradient"></i> Interactive Trial Balance Worksheet</h3>
+            <button id="check-tb-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-check-double"></i> Verify Tally</button>
+        </div>
+
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Account Title</th>
+                        <th>L.F.</th>
+                        <th class="text-right">Debit Balance (₹)</th>
+                        <th class="text-right">Credit Balance (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600;">Cash A/c</td>
+                        <td>12</td>
+                        <td><input type="number" class="form-control tb-dr text-right" value="400000" style="padding:6px 10px;"></td>
+                        <td><input type="number" class="form-control tb-cr text-right" placeholder="0" style="padding:6px 10px;" disabled></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Purchases A/c</td>
+                        <td>15</td>
+                        <td><input type="number" class="form-control tb-dr text-right" value="150000" style="padding:6px 10px;"></td>
+                        <td><input type="number" class="form-control tb-cr text-right" placeholder="0" style="padding:6px 10px;" disabled></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Capital A/c</td>
+                        <td>1</td>
+                        <td><input type="number" class="form-control tb-dr text-right" placeholder="0" style="padding:6px 10px;" disabled></td>
+                        <td><input type="number" class="form-control tb-cr text-right" value="500000" style="padding:6px 10px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Sales A/c</td>
+                        <td>20</td>
+                        <td><input type="number" class="form-control tb-dr text-right" placeholder="0" style="padding:6px 10px;" disabled></td>
+                        <td><input type="number" class="form-control tb-cr text-right" value="50000" style="padding:6px 10px;"></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr style="background: var(--bg-primary); font-weight: 700; border-top: 2px solid var(--border-color);">
+                        <td colspan="2">Total</td>
+                        <td class="text-right" id="tb-total-dr">₹550000.00</td>
+                        <td class="text-right" id="tb-total-cr">₹550000.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="flex-between" style="background: var(--bg-primary); padding: 16px 24px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <span style="font-weight: 600;">Worksheet Status:</span>
+            <div id="tb-status"><span class="badge badge-success"><i class="bx bx-check-circle"></i> Tallied Perfectly</span></div>
+        </div>
+    </div>
+
+    <!-- Trial Balance Guide & Errors -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+            <h3 class="mb-2"><i class="bx bx-error text-gradient"></i> Errors Not Disclosed by TB</h3>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md);">
+                    <h4 style="margin-bottom: 4px; color: var(--danger);">1. Error of Omission</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Completely omitting a transaction from both debit and credit sides. The Trial Balance will still tally!</p>
+                </div>
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md);">
+                    <h4 style="margin-bottom: 4px; color: var(--warning);">2. Error of Principle</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Recording a transaction violating accounting principles (e.g., debiting Machinery repair to Machinery A/c instead of Repairs A/c).</p>
+                </div>
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md);">
+                    <h4 style="margin-bottom: 4px; color: var(--info);">3. Compensating Errors</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Two or more errors that exactly cancel out each other's effect on debit and credit totals.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+            <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Suspense A/c Helper</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Have a mismatch? Ask the AI Tutor how to open a Suspense Account and locate the underlying errors!</p>
+            <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

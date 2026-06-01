@@ -1,0 +1,8 @@
+@import url('style.css');
+@import url('animations.css');
+
+/* Global Design System Tokens & Utilities */
+:root {
+    --font-primary: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}

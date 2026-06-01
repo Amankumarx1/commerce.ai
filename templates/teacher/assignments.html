@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Assignments - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-task text-gradient"></i> Manage Assignments</h1>
+        <p>Assign practice sets, journalizing exercises, and final account builder challenges to your classes.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Active Assignments List -->
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-check text-gradient"></i> Active Assignments</h3>
+            <button class="btn btn-primary" data-modal-target="#createAssignmentModal" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-plus"></i> New Assignment</button>
+        </div>
+
+        {% if assignments %}
+        <div class="activity-feed">
+            {% for a in assignments %}
+            <div class="activity-item">
+                <div class="activity-left">
+                    <div class="activity-icon"><i class="bx bx-file"></i></div>
+                    <div class="activity-details">
+                        <h4>{{ a.title }}</h4>
+                        <p>{{ a.description }}</p>
+                        <span class="activity-time">Due: {{ a.due_date }} • {{ a.max_marks }} Marks • Type: <span class="badge badge-info">{{ a.assignment_type }}</span></span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">No assignments created yet. Click "New Assignment" above to assign your first task!</p>
+        {% endif %}
+    </div>
+
+    <!-- AI Assignment Generator Tip -->
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Assignment Helper</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Need fresh journal transaction problems or tricky trial balance errors? Ask the AI Tutor to generate a custom practice set for your exam!</p>
+        <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+    </div>
+</div>
+
+<!-- Create Assignment Modal -->
+<div class="modal-overlay" id="createAssignmentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="bx bx-task text-gradient"></i> Create New Assignment</h3>
+            <button class="modal-close"><i class="bx bx-x"></i></button>
+        </div>
+        <form id="create-assignment-form">
+            <div class="form-group mb-2">
+                <label class="form-label" for="a-title">Assignment Title</label>
+                <input type="text" id="a-title" class="form-control" placeholder="e.g. Journalizing Practice Set 2" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="a-desc">Description / Instructions</label>
+                <input type="text" id="a-desc" class="form-control" placeholder="Record 5 transactions in journal format." required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="a-type">Assignment Type</label>
+                <select id="a-type" class="form-select">
+                    <option value="journal">Journal Practice</option>
+                    <option value="ledger">Ledger Practice</option>
+                    <option value="trial_balance">Trial Balance Practice</option>
+                    <option value="final_accounts">Final Accounts Challenge</option>
+                    <option value="gst">GST Practice</option>
+                </select>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="a-marks">Maximum Marks</label>
+                <input type="number" id="a-marks" class="form-control" value="100" min="10" max="100" required>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label" for="a-due">Due Date</label>
+                <input type="date" id="a-due" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="bx bx-check"></i> Publish Assignment</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('create-assignment-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('a-title').value.trim();
+    const description = document.getElementById('a-desc').value.trim();
+    const assignment_type = document.getElementById('a-type').value;
+    const max_marks = parseInt(document.getElementById('a-marks').value) || 100;
+    const due_date = document.getElementById('a-due').value;
+
+    try {
+        const res = await fetch('/api/assignment/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, description, assignment_type, max_marks, due_date })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast(data.message, "success");
+            setTimeout(() => window.location.reload(), 1000);
+        } else {
+            showToast(data.message, "danger");
+        }
+    } catch (err) {
+        showToast("Error creating assignment.", "danger");
+    }
+});
+</script>
+{% endblock %}

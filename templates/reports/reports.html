@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}My Reports - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-chart text-gradient"></i> My Learning & Practice Reports</h1>
+        <p>Review your quiz scores, practice set completions, and mastery progress across all accounting modules.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <h3 class="mb-3"><i class="bx bx-history text-gradient"></i> Practice History</h3>
+        
+        {% if progress %}
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Module / Practice Set</th>
+                        <th>Score Achieved</th>
+                        <th>Completed Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in progress %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ p.module_name }}</td>
+                        <td>
+                            <div class="flex-center gap-1" style="justify-content: flex-start;">
+                                <div class="progress-container" style="class:100px; margin:0;">
+                                    <div class="progress-bar" style="class:{{ p.score }}%;"></div>
+                                </div>
+                                <span style="font-weight: 600;">{{ p.score }}%</span>
+                            </div>
+                        </td>
+                        <td>{{ p.completed_at[:10] }}</td>
+                        <td>
+                            {% if p.score >= 80 %}
+                            <span class="badge badge-success">Mastered</span>
+                            {% elif p.score >= 50 %}
+                            <span class="badge badge-warning">Passed</span>
+                            {% else %}
+                            <span class="badge badge-danger">Needs Review</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">No practice sets completed yet. Head over to the Practice section to take your first quiz!</p>
+        {% endif %}
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Study Recommendations</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Want a custom study plan based on your recent quiz scores? Ask the AI Tutor to identify your weak spots and suggest targeted practice exercises!</p>
+        <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+    </div>
+</div>
+{% endblock %}

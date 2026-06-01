@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Virtual Commerce Practical Examination Engine - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-timer text-gradient"></i> Virtual Commerce Practical Examination Engine</h1>
+        <p>Conduct timed practical accounting exams with auto-evaluation, anti-cheating tab-lock mechanisms, AI viva questioning, and comprehensive grading analytics.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Time Remaining</h3>
+            <h2 id="exam-timer" style="color: var(--warning);">45:00</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-stopwatch"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Total Questions</h3>
+            <h2>4 <span style="font-size: 1rem; color: var(--info);">Practical Tasks</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-task"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Anti-Cheating Guard</h3>
+            <h2>Active <span style="font-size: 1rem; color: var(--success);">(Tab Locked)</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-lock-alt"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Max Marks</h3>
+            <h2>100 <span style="font-size: 1rem; color: var(--text-muted);">Points</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: var(--accent-glow);"><i class="bx bx-award"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4" style="grid-template-columns: 1.5fr 1fr !important; gap: 24px;">
+    <!-- Practical Exam Workspace -->
+    <div class="glass-card slide-up">
+        <h3 class="mb-3"><i class="bx bx-edit text-gradient"></i> Practical Task 1: Journalize & Extract Trial Balance</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">
+            <strong>Scenario:</strong> On 1st April 2026, Aman commenced business with ₹10,00,000 cash. On 5th April, purchased goods worth ₹2,00,000 from Rohan on credit. On 10th April, sold goods costing ₹1,50,000 for ₹2,50,000 cash.
+        </p>
+        <form id="exam-form" onsubmit="event.preventDefault(); showToast('Practical Exam submitted successfully! Auto-evaluating...', 'success');">
+            <div class="form-group mb-3">
+                <label class="form-label">Journal Entry 1 (Capital Investment)</label>
+                <textarea class="form-control" rows="2" placeholder="Cash A/c Dr. 10,00,000&#10;  To Capital A/c 10,00,000" required></textarea>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label">Journal Entry 2 (Credit Purchase)</label>
+                <textarea class="form-control" rows="2" placeholder="Purchases A/c Dr. 2,00,000&#10;  To Rohan A/c 2,00,000" required></textarea>
+            </div>
+            <div class="form-group mb-4">
+                <label class="form-label">Journal Entry 3 (Cash Sales)</label>
+                <textarea class="form-control" rows="2" placeholder="Cash A/c Dr. 2,50,000&#10;  To Sales A/c 2,50,000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-check-shield"></i> Submit Exam & Get Instant AI Evaluation</button>
+        </form>
+    </div>
+
+    <!-- AI Viva Questioning Box -->
+    <div class="glass-card slide-up" style="animation-delay: 0.2s; display: flex; flex-direction: column;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> AI Viva Voce Examiner</h3>
+        <div style="flex: 1; background: var(--bg-secondary); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 16px;">
+            <div class="p-3" style="background: var(--bg-primary); border-left: 4px solid var(--accent-primary); border-radius: var(--radius-sm);">
+                <strong style="color: var(--accent-primary);">AI Viva Question 1:</strong><br>
+                "Explain the accounting concept that justifies treating Capital as a liability of the business entity towards its owner."
+            </div>
+            <div class="form-group">
+                <label class="form-label" style="font-size: 0.85rem;">Type your Viva Answer</label>
+                <textarea class="form-control" rows="3" placeholder="According to the Business Entity Concept, the business and its owner are two separate legal entities..."></textarea>
+            </div>
+            <button class="btn btn-secondary" onclick="showToast('Viva answer recorded & verified by AI Examiner!', 'success')"><i class="bx bx-microphone"></i> Submit Viva Answer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simple Exam Timer Simulation
+let timeLeft = 2700; // 45 mins
+const timerEl = document.getElementById('exam-timer');
+if (timerEl) {
+    setInterval(() => {
+        if (timeLeft <= 0) return;
+        timeLeft--;
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        timerEl.innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }, 1000);
+}
+</script>
+{% endblock %}

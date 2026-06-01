@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Learn Cash Book - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-wallet text-gradient"></i> Cash Book & Subsidiary Books</h1>
+        <p>The Cash Book serves as both a Journal and a Ledger account for all cash and bank transactions.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-icon mb-2" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-primary);"><i class="bx bx-coin"></i></div>
+        <h3 class="mb-1">Single Column Cash Book</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Records only cash receipts and cash payments. Functions exactly like a Cash T-account.</p>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-icon mb-2" style="background: rgba(16, 185, 129, 0.15); color: var(--success);"><i class="bx bx-credit-card"></i></div>
+        <h3 class="mb-1">Double Column Cash Book</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Contains two amount columns on each side: Cash and Bank. Very useful for modern businesses.</p>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-icon mb-2" style="background: rgba(245, 158, 11, 0.15); color: var(--warning);"><i class="bx bx-transfer-alt"></i></div>
+        <h3 class="mb-1">Contra Entries (C)</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Transactions involving both Cash and Bank (e.g., cash deposited into bank). Recorded on both sides with "C" in L.F. column.</p>
+    </div>
+</div>
+
+<div class="glass-card slide-up mb-4" style="animation-delay: 0.4s;">
+    <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> Ask AI Tutor about Petty Cash</h3>
+    <p style="color: var(--text-secondary); margin-bottom: 16px;">Curious about Imprest System of Petty Cash Book? Ask our AI Tutor for a quick breakdown!</p>
+    <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+</div>
+{% endblock %}

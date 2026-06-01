@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="auth-container flex-center mt-4 pt-2" style="min-height: 80vh;">
+    <div class="auth-split-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; width: 100%; align-items: center;">
+        
+        <!-- Left Side: Branding & Info Banner -->
+        <div class="auth-banner glass-card slide-right" style="padding: 48px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%); border-left: 4px solid var(--success);">
+            <div class="badge badge-success mb-2" style="align-self: flex-start;"><i class="bx bx-user-plus"></i> Join Accounts.AI</div>
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2;">
+                Start Your <span class="text-gradient">Accounting Journey</span> Today
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; margin-bottom: 32px;">
+                Whether you are a student aiming for exam excellence or an instructor looking to manage dynamic practice sets, our AI-driven platform adapts to your academic needs.
+            </p>
+            <div class="feature-bullets" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="flex-center gap-1" style="justify-content: flex-start;"><i class="bx bx-check-circle text-gradient" style="font-size: 1.4rem;"></i> <span style="font-size: 0.95rem; color: var(--text-primary);">Access 100+ interactive practice questions</span></div>
+                <div class="flex-center gap-1" style="justify-content: flex-start;"><i class="bx bx-check-circle text-gradient" style="font-size: 1.4rem;"></i> <span style="font-size: 0.95rem; color: var(--text-primary);">Automated progress tracking & skill reports</span></div>
+                <div class="flex-center gap-1" style="justify-content: flex-start;"><i class="bx bx-check-circle text-gradient" style="font-size: 1.4rem;"></i> <span style="font-size: 0.95rem; color: var(--text-primary);">Dedicated Teacher portal for assignment creation</span></div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form Card -->
+        <div class="auth-form-card glass-card slide-left" style="padding: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+            <div class="text-center mb-3">
+                <i class="bx bx-user-plus text-gradient mb-1" style="font-size: 3.5rem;"></i>
+                <h2 class="mb-1">Create Your Account</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Join our intelligent accounting portal today.</p>
+            </div>
+
+            <form action="{{ url_for('auth_register') }}" method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Aman Kumar" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="aman@accounts.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password (Min 6 chars)</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required minlength="6">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label" for="role">Select Role</label>
+                    <select id="role" name="role" class="form-select">
+                        <option value="student">Student / Learner</option>
+                        <option value="teacher">Teacher / Instructor</option>
+                        <option value="parent">Parent / Guardian</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-check-circle"></i> Complete Registration</button>
+            </form>
+
+            <div class="text-center mt-3 pt-2" style="border-top: 1px solid var(--border-color);">
+                <p style="font-size: 0.95rem; color: var(--text-secondary);">Already have an account? <a href="{{ url_for('auth_login') }}" style="font-weight: 600;">Log in here</a></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Responsive styling for split grid -->
+<style>
+    @media (max-width: 900px) {
+        .auth-split-grid {
+            grid-template-columns: 1fr !important;
+            gap: 24px !important;
+        }
+        .auth-banner {
+            display: none !important;
+        }
+    }
+</style>
+{% endblock %}

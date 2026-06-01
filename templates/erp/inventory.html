@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Inventory Management & Stock Ledger - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-package text-gradient"></i> Inventory Management & Stock Ledger</h1>
+        <p>Track inward/outward movements, live stock valuation (FIFO/LIFO), low stock alerts, and multi-warehouse tracking.</p>
+    </div>
+</div>
+
+<!-- Inventory KPIs -->
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Total SKUs</h3>
+            <h2>1,240 <span style="font-size: 1rem; color: var(--info);">Items</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-box"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Stock Valuation (FIFO)</h3>
+            <h2>₹18,50,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-rupee"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Low Stock Alerts</h3>
+            <h2>14 <span style="font-size: 1rem; color: var(--danger);">Critical</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.15);"><i class="bx bx-error"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Inventory Turnover</h3>
+            <h2>6.8x <span style="font-size: 1rem; color: var(--text-muted);">/ yr</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-refresh"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> Stock Ledger & Inward/Outward Log</h3>
+            <div class="flex-center gap-2">
+                <span class="badge badge-primary">Valuation Method: FIFO</span>
+                <button class="btn btn-primary" onclick="showToast('New Stock Item added successfully!', 'success')"><i class="bx bx-plus"></i> Add Item</button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Item Code</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>In Stock</th>
+                        <th>Min Reorder</th>
+                        <th>Unit Price</th>
+                        <th>Total Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SKU-101</td>
+                        <td style="font-weight: 600;">Wireless Mechanical Keyboard</td>
+                        <td>Electronics</td>
+                        <td>450 units</td>
+                        <td>50 units</td>
+                        <td>₹4,000</td>
+                        <td>₹18,00,000</td>
+                        <td><span class="badge badge-success">Optimal</span></td>
+                    </tr>
+                    <tr>
+                        <td>SKU-102</td>
+                        <td style="font-weight: 600;">Ultra-Wide Curved Monitor</td>
+                        <td>Displays</td>
+                        <td>12 units</td>
+                        <td>20 units</td>
+                        <td>₹25,000</td>
+                        <td>₹3,00,000</td>
+                        <td><span class="badge badge-danger">Low Stock</span></td>
+                    </tr>
+                    <tr>
+                        <td>SKU-103</td>
+                        <td style="font-weight: 600;">Ergonomic Office Chair</td>
+                        <td>Furniture</td>
+                        <td>85 units</td>
+                        <td>15 units</td>
+                        <td>₹12,000</td>
+                        <td>₹10,20,000</td>
+                        <td><span class="badge badge-success">Optimal</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Stock Advisor</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--warning); border-radius: var(--radius-sm);">
+            <strong style="color: var(--warning);">AI Reorder Alert:</strong><br>
+            SKU-102 (Ultra-Wide Curved Monitor) has dropped below the minimum reorder threshold of 20 units. Based on current sales velocity, stockout will occur in 4 days.
+        </div>
+        <button class="btn btn-secondary" onclick="showToast('Auto-Purchase Order generated & sent to supplier!', 'success')" style="width: 100%;"><i class="bx bx-send"></i> Auto-Generate Purchase Order</button>
+    </div>
+</div>
+{% endblock %}

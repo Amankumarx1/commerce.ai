@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Question Bank - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-collection text-gradient"></i> Master Question Bank</h1>
+        <p>Manage quiz questions, multiple choice options, and detailed explanations for all practice sets.</p>
+    </div>
+</div>
+
+<div class="glass-card slide-up mb-4">
+    <div class="flex-between mb-3">
+        <h3><i class="bx bx-list-ul text-gradient"></i> Question Repository</h3>
+        <button class="btn btn-primary" data-modal-target="#addQuestionModal" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-plus"></i> Add Question</button>
+    </div>
+
+    {% if questions %}
+    <div class="table-responsive mb-3">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Topic</th>
+                    <th>Question Text</th>
+                    <th>Correct Option</th>
+                    <th>Explanation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in questions %}
+                <tr>
+                    <td><span class="badge badge-primary">{{ q.topic }}</span></td>
+                    <td style="font-weight: 600;">{{ q.question_text }}</td>
+                    <td><span class="badge badge-success">{{ q.correct_option }}</span></td>
+                    <td style="font-size: 0.85rem; color: var(--text-secondary);">{{ q.explanation }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--text-secondary); margin-bottom: 24px;">No questions in the repository yet. Click "Add Question" above to populate the bank!</p>
+    {% endif %}
+</div>
+
+<!-- Add Question Modal -->
+<div class="modal-overlay" id="addQuestionModal">
+    <div class="modal-content" style="max-class: 700px;">
+        <div class="modal-header">
+            <h3><i class="bx bx-list-plus text-gradient"></i> Add Question to Bank</h3>
+            <button class="modal-close"><i class="bx bx-x"></i></button>
+        </div>
+        <form id="add-question-form">
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-topic">Topic / Practice Set</label>
+                <select id="q-topic" class="form-select">
+                    <option value="journal">Journal Practice</option>
+                    <option value="ledger">Ledger Practice</option>
+                    <option value="trial_balance">Trial Balance Practice</option>
+                    <option value="gst">GST Practice</option>
+                </select>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-text">Question Text</label>
+                <input type="text" id="q-text" class="form-control" placeholder="What is the rule for Real Accounts?" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-opt-a">Option A</label>
+                <input type="text" id="q-opt-a" class="form-control" placeholder="Debit what comes in, Credit what goes out" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-opt-b">Option B</label>
+                <input type="text" id="q-opt-b" class="form-control" placeholder="Debit all expenses, Credit all incomes" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-opt-c">Option C</label>
+                <input type="text" id="q-opt-c" class="form-control" placeholder="Debit the receiver, Credit the giver" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-opt-d">Option D</label>
+                <input type="text" id="q-opt-d" class="form-control" placeholder="None of the above" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="q-correct">Correct Option</label>
+                <select id="q-correct" class="form-select">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label" for="q-exp">Explanation</label>
+                <input type="text" id="q-exp" class="form-control" placeholder="Real accounts relate to assets. Rule is Debit what comes in..." required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="bx bx-check"></i> Add to Question Bank</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('add-question-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const topic = document.getElementById('q-topic').value;
+    const question_text = document.getElementById('q-text').value.trim();
+    const option_a = document.getElementById('q-opt-a').value.trim();
+    const option_b = document.getElementById('q-opt-b').value.trim();
+    const option_c = document.getElementById('q-opt-c').value.trim();
+    const option_d = document.getElementById('q-opt-d').value.trim();
+    const correct_option = document.getElementById('q-correct').value;
+    const explanation = document.getElementById('q-exp').value.trim();
+
+    try {
+        const res = await fetch('/api/question/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ topic, question_text, option_a, option_b, option_c, option_d, correct_option, explanation })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast(data.message, "success");
+            setTimeout(() => window.location.reload(), 1000);
+        } else {
+            showToast(data.message, "danger");
+        }
+    } catch (err) {
+        showToast("Error adding question.", "danger");
+    }
+});
+</script>
+{% endblock %}

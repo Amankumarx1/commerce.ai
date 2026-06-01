@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Classroom Analytics - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-bar-chart-alt text-gradient"></i> Classroom Analytics & Performance Reports</h1>
+        <p>Analyze student engagement, assignment completion rates, and average quiz scores across your batches.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Average Quiz Score</h3>
+            <h2>82%</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-check-double"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Assignment Completion</h3>
+            <h2>94%</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-task"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Active Learners</h3>
+            <h2>42</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: rgba(99, 102, 241, 0.15);"><i class="bx bx-group"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+        <h3 class="mb-3"><i class="bx bx-line-chart text-gradient"></i> Batch Performance Analytics</h3>
+        <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <canvas id="financial-chart" style="max-height: 300px;"></canvas>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.5s;">
+        <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Performance Advisor</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Notice a drop in Trial Balance practice scores? Ask the AI Tutor for targeted remedial exercises to share with your students!</p>
+        <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+    </div>
+</div>
+{% endblock %}

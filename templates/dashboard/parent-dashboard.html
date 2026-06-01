@@ -1,0 +1,377 @@
+{% extends 'base.html' %}
+
+{% block title %}Parent Dashboard - Accounts.AI{% endblock %}
+
+{% block content %}
+<style>
+:root {
+    --dash-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --card-border: rgba(226, 232, 240, 0.8);
+    --card-shadow: 0 4px 15px rgba(148, 163, 184, 0.04);
+    --text-main: #1e293b;
+    --text-sub: #64748b;
+    --stat-val: #0f172a;
+}
+
+[data-theme="dark"] {
+    --dash-bg: #0b0f19;
+    --card-bg: rgba(20, 27, 45, 0.6);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --stat-val: #ffffff;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.float-element {
+    animation: float 4s ease-in-out infinite;
+}
+
+.dashboard-banner-illustration {
+    max-height: 120px;
+    flex-shrink: 0;
+}
+
+/* Welcome Card Custom */
+.welcome-card-custom {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    padding: 24px 32px !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-right: 24px;
+}
+
+.welcome-avatar-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-status-dot {
+    width: 16px;
+    height: 16px;
+    background-color: #10b981;
+    border: 3px solid var(--card-bg);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-text-info h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main) !important;
+    margin-bottom: 6px;
+}
+
+.welcome-text-info p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-sub) !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Stat Cards Custom */
+.stat-card-custom {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stat-card-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(148, 163, 184, 0.08);
+}
+
+.stat-xp { border-left: 5px solid #818cf8 !important; }
+.stat-acc { border-left: 5px solid #10b981 !important; }
+.stat-time { border-left: 5px solid #fb923c !important; }
+.stat-mods { border-left: 5px solid #60a5fa !important; }
+
+.stat-info-custom h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-sub) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.stat-info-custom h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--stat-val) !important;
+    margin-bottom: 8px;
+}
+
+.stat-trend {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #10b981 !important;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.stat-icon-custom {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.icon-xp { background: #f5f3ff; color: #818cf8; }
+.icon-acc { background: #ecfdf5; color: #10b981; }
+.icon-time { background: #eff6ff; color: #60a5fa; }
+.icon-mods { background: #fffbeb; color: #fb923c; }
+
+[data-theme="dark"] .icon-xp { background: rgba(129, 140, 248, 0.15); }
+[data-theme="dark"] .icon-acc { background: rgba(16, 185, 129, 0.15); }
+[data-theme="dark"] .icon-time { background: rgba(96, 165, 250, 0.15); }
+[data-theme="dark"] .icon-mods { background: rgba(251, 146, 60, 0.15); }
+</style>
+
+<div class="welcome-card-custom slide-down">
+    <div class="flex-center">
+        <div class="welcome-avatar-wrapper">
+            <div class="welcome-avatar-circle">{{ session.get('user_name', 'P')[0] }}</div>
+            <div class="welcome-status-dot"></div>
+        </div>
+        <div class="welcome-text-info">
+            <h1><span id="dynamic-greeting">Welcome</span>, {{ session.get('user_name', 'Parent') }}! 🛡️</h1>
+            <p><i class="bx bx-shield-quarter" style="margin-right: 6px; font-size: 1.05rem; color: #10b981;"></i> Parent Portal • Monitoring Progress for <strong style="color: #10b981; margin-left: 4px;">{{ student.name }}</strong></p>
+        </div>
+    </div>
+    <div class="hide-on-mobile">
+        <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="dashboard-banner-illustration">
+            <!-- Background sparkles -->
+            <path d="M220 20 L223 25 L228 26 L223 27 L220 32 L217 27 L212 26 Z" fill="#c084fc" opacity="0.6"/>
+            
+            <!-- Shield/Star of Progress -->
+            <rect x="15" y="15" width="50" height="50" rx="25" fill="#f0fdf4"/>
+            <path d="M40 25 L43 32 L50 33 L45 38 L47 45 L40 41 L33 45 L35 38 L30 33 L37 32 Z" fill="#10b981"/>
+            
+            <!-- Desk / Base -->
+            <path d="M110 105 L200 105" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            
+            <!-- Parent Guarding Character -->
+            <!-- Body -->
+            <path d="M125 105 C125 80 140 70 155 70 C170 70 185 80 185 105 Z" fill="#059669"/>
+            <!-- Child character next to parent -->
+            <path d="M170 105 C170 90 180 85 190 85 C200 85 210 90 210 105 Z" fill="#10b981"/>
+            
+            <!-- Heads -->
+            <circle cx="155" cy="55" r="13" fill="#fed7aa"/>
+            <circle cx="190" cy="73" r="9" fill="#fcd34d"/>
+            
+            <!-- Hair -->
+            <path d="M142 53 C142 40 168 40 168 53 Z" fill="#1e293b"/>
+            <path d="M181 71 C181 62 199 62 199 71 Z" fill="#7c2d12"/>
+        </svg>
+    </div>
+</div>
+
+<!-- Performance Metrics -->
+<div class="dashboard-grid mb-4">
+    <div class="stat-card-custom stat-xp slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info-custom">
+            <h3>Child's Total XP</h3>
+            <h2>{{ "{:,}".format(total_xp) }} XP</h2>
+            <span class="stat-trend"><i class="bx bx-up-arrow-alt"></i> Active Learning</span>
+        </div>
+        <div class="stat-icon-custom icon-xp"><i class="bx bxs-hot"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-acc slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info-custom">
+            <h3>Average Accuracy</h3>
+            <h2>{{ accuracy }}%</h2>
+            <span class="stat-trend"><i class="bx bx-up-arrow-alt"></i> Outstanding</span>
+        </div>
+        <div class="stat-icon-custom icon-acc"><i class="bx bx-bullseye"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-time slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info-custom">
+            <h3>Completed Modules</h3>
+            <h2>{{ progress|length }}</h2>
+            <span class="stat-trend"><i class="bx bx-up-arrow-alt"></i> Topics Mastered</span>
+        </div>
+        <div class="stat-icon-custom icon-time"><i class="bx bx-trophy"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-mods slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info-custom">
+            <h3>Enrolled Classes</h3>
+            <h2>{{ classes|length }}</h2>
+            <span class="stat-trend"><i class="bx bx-up-arrow-alt"></i> Active Classes</span>
+        </div>
+        <div class="stat-icon-custom icon-mods"><i class="bx bx-book-bookmark"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Module Progress & Marks -->
+    <div class="glass-card slide-up" style="animation-delay: 0.5s;">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-bar-chart-alt text-gradient"></i> Child's Module Completion & Scores</h3>
+        </div>
+        
+        {% if progress %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Module Topic</th>
+                        <th>Competency Score</th>
+                        <th>Status</th>
+                        <th>Completed Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in progress %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ p.module_name }}</td>
+                        <td>
+                            <div class="flex-center gap-2" style="justify-content: flex-start;">
+                                <strong style="color: var(--text-primary);">{{ p.score }}%</strong>
+                                <div style="flex: 1; min-width: 80px; background: var(--bg-secondary); height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div style="width: {{ p.score }}%; background: {% if p.score >= 85 %}var(--success){% elif p.score >= 60 %}var(--warning){% else %}var(--danger){% endif %}; height: 100%; border-radius: 3px;"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            {% if p.score >= 85 %}
+                            <span class="badge badge-success">Excellent</span>
+                            {% elif p.score >= 60 %}
+                            <span class="badge badge-primary">Proficient</span>
+                            {% else %}
+                            <span class="badge badge-danger">Needs Focus</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ p.completed_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary);">No completed modules recorded yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Right Column: Classes and AI Advisor -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <!-- Enrolled Classes -->
+        <div class="glass-card slide-up" style="animation-delay: 0.6s;">
+            <h3 class="mb-2"><i class="bx bx-group text-gradient"></i> Enrolled Batches</h3>
+            <div class="activity-feed">
+                {% for c in classes %}
+                <div class="activity-item" style="padding: 12px 16px;">
+                    <div class="activity-left">
+                        <div class="activity-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-primary);"><i class="bx bx-book-bookmark"></i></div>
+                        <div class="activity-details">
+                            <h4 style="font-size: 0.95rem;">{{ c.name }}</h4>
+                            <p style="font-size: 0.8rem;">Code: {{ c.code }} • Instructor: {{ c.teacher_name }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Not enrolled in any batches yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- AI Advisor -->
+        <div class="glass-card slide-up" style="animation-delay: 0.7s;">
+            <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Parent Advisor</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">Get customized suggestions and learning reports for {{ student.name }}.</p>
+            <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Consult AI Advisor</a>
+        </div>
+    </div>
+</div>
+
+<!-- Active Assignments for Aman -->
+<div class="glass-card slide-up mb-4" style="animation-delay: 0.8s;">
+    <h3 class="mb-3"><i class="bx bx-task text-gradient"></i> Active Assignments & Deadlines</h3>
+    {% if assignments %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Assignment Name</th>
+                    <th>Type</th>
+                    <th>Maximum Marks</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in assignments %}
+                <tr>
+                    <td style="font-weight: 600;">{{ a.title }}</td>
+                    <td><span class="badge badge-primary" style="text-transform: capitalize;">{{ a.assignment_type }}</span></td>
+                    <td>{{ a.max_marks }} Marks</td>
+                    <td><span style="color: var(--warning); font-weight: 600;">{{ a.due_date }}</span></td>
+                    <td>
+                        <!-- Simulating student completion -->
+                        {% if loop.index == 1 %}
+                        <span class="badge badge-success"><i class="bx bx-check"></i> Submitted</span>
+                        {% else %}
+                        <span class="badge badge-warning"><i class="bx bx-time-five"></i> Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--text-secondary);">No assignments published yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

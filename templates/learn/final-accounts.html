@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Learn Final Accounts - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-line-chart text-gradient"></i> Final Accounts & Financial Statements</h1>
+        <p>Final Accounts are prepared at the end of the accounting period to determine the profitability and financial position of the business.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-icon mb-2" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-primary);"><i class="bx bx-store"></i></div>
+        <h3 class="mb-1">1. Trading Account</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Records direct expenses and direct revenues related to factory and production. Determines **Gross Profit** or Gross Loss.</p>
+        <span class="badge badge-primary">Formula: Net Sales - Cost of Goods Sold</span>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-icon mb-2" style="background: rgba(16, 185, 129, 0.15); color: var(--success);"><i class="bx bx-chart"></i></div>
+        <h3 class="mb-1">2. Profit & Loss Account</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Records indirect expenses (admin, selling, finance) and other indirect operating incomes. Determines **Net Profit** or Net Loss.</p>
+        <span class="badge badge-success">Formula: Gross Profit + Other Incomes - Indirect Expenses</span>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-icon mb-2" style="background: rgba(245, 158, 11, 0.15); color: var(--warning);"><i class="bx bx-building-house"></i></div>
+        <h3 class="mb-1">3. Balance Sheet</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Statement showing the financial position of the entity on a specific date. Assets, Liabilities, and Owner's Equity.</p>
+        <span class="badge badge-warning">Formula: Assets = Liabilities + Capital</span>
+    </div>
+</div>
+
+<div class="glass-card slide-up mb-4" style="animation-delay: 0.4s;">
+    <div class="flex-between mb-2">
+        <h3><i class="bx bx-pie-chart-alt-2 text-gradient"></i> Interactive Final Account Builder</h3>
+        <a href="{{ url_for('simulation_final_accounts') }}" class="btn btn-primary"><i class="bx bx-play"></i> Launch Builder Simulation</a>
+    </div>
+    <p style="color: var(--text-secondary);">Practice allocating trial balance items into Trading Dr/Cr, P&L Dr/Cr, Assets, and Liabilities to see if your Balance Sheet tallies!</p>
+</div>
+{% endblock %}

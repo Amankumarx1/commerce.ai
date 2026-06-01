@@ -1,0 +1,8 @@
+<!-- Reusable Notification Banner Component -->
+<div class="notification-banner glass-card flex-between p-3 mb-3 slide-down" style="border-left: 4px solid var(--{{ notif_type | default('info') }});">
+    <div class="flex-center gap-2">
+        <i class="bx bx-bell text-gradient" style="font-size: 1.4rem;"></i>
+        <span>{{ notif_text | default('System notification update.') }}</span>
+    </div>
+    <button class="btn btn-secondary" onclick="this.parentElement.remove()" style="padding: 2px 6px; font-size: 0.8rem;"><i class="bx bx-x"></i></button>
+</div>

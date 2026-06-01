@@ -1,0 +1,10 @@
+<!-- Reusable Chart Container Component -->
+<div class="chart-container glass-card p-4 slide-up">
+    <div class="flex-between mb-3">
+        <h3 class="chart-title">{{ chart_title | default('Analytics Chart') }}</h3>
+        <span class="badge badge-primary">{{ chart_badge | default('Live Data') }}</span>
+    </div>
+    <div class="chart-canvas-wrapper" style="position: relative; height: {{ chart_height | default('300px') }}; width: 100%;">
+        <canvas id="{{ chart_id | default('myChart') }}"></canvas>
+    </div>
+</div>

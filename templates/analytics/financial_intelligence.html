@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Financial Intelligence Dashboard - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-analyse text-gradient"></i> Interactive Financial Intelligence Dashboard</h1>
+        <p>Analyze profitability, liquidity, solvency ratios, multi-year trend analysis, comparative statements, and receive AI-generated financial insights.</p>
+    </div>
+</div>
+
+<!-- Ratio KPIs Grid -->
+<div class="dashboard-grid mb-4">
+    <!-- Profitability -->
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Net Profit Margin</h3>
+            <h2>18.4% <span style="font-size: 1rem; color: var(--success);"><i class="bx bx-up-arrow-alt"></i> 2.1%</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-line-chart"></i></div>
+    </div>
+    <!-- Liquidity -->
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Current Ratio (Liquidity)</h3>
+            <h2>2.4 : 1 <span style="font-size: 1rem; color: var(--info);">(Optimal 2:1)</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-water"></i></div>
+    </div>
+    <!-- Solvency -->
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Debt-to-Equity Ratio</h3>
+            <h2>0.65 : 1 <span style="font-size: 1rem; color: var(--success);">(Low Risk)</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-building-house"></i></div>
+    </div>
+    <!-- Efficiency -->
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Return on Equity (ROE)</h3>
+            <h2>22.5%</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: var(--accent-glow);"><i class="bx bx-trophy"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4" style="grid-template-columns: 1.5fr 1fr !important; gap: 24px;">
+    <!-- Comparative Income Statement -->
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-table text-gradient"></i> Comparative Income Statement (FY25 vs FY26)</h3>
+            <span class="badge badge-primary">YoY Growth Analysis</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Particulars</th>
+                        <th>FY 2024-25 (₹)</th>
+                        <th>FY 2025-26 (₹)</th>
+                        <th>Absolute Change (₹)</th>
+                        <th>% Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600;">Revenue from Operations</td>
+                        <td>₹40,00,000</td>
+                        <td>₹50,00,000</td>
+                        <td style="color: var(--success);">+₹10,00,000</td>
+                        <td style="color: var(--success);">+25.0%</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Cost of Goods Sold (COGS)</td>
+                        <td>₹24,00,000</td>
+                        <td>₹28,00,000</td>
+                        <td style="color: var(--warning);">+₹4,00,000</td>
+                        <td style="color: var(--warning);">+16.6%</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Gross Profit</td>
+                        <td>₹16,00,000</td>
+                        <td>₹22,00,000</td>
+                        <td style="color: var(--success);">+₹6,00,000</td>
+                        <td style="color: var(--success);">+37.5%</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600;">Indirect Operating Expenses</td>
+                        <td>₹8,00,000</td>
+                        <td>₹9,50,000</td>
+                        <td style="color: var(--warning);">+₹1,50,000</td>
+                        <td style="color: var(--warning);">+18.7%</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600; color: var(--success);">Net Profit</td>
+                        <td style="font-weight: 600;">₹8,00,000</td>
+                        <td style="font-weight: 600; color: var(--success);">₹12,50,000</td>
+                        <td style="color: var(--success); font-weight: 600;">+₹4,50,000</td>
+                        <td style="color: var(--success); font-weight: 600;">+56.2%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- AI Financial Health Analysis -->
+    <div class="glass-card slide-up" style="animation-delay: 0.2s; display: flex; flex-direction: column;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Financial Insights</h3>
+        <div style="flex: 1; background: var(--bg-secondary); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 16px;">
+            <div class="p-3" style="background: var(--bg-primary); border-left: 4px solid var(--success); border-radius: var(--radius-sm);">
+                <strong style="color: var(--success);"><i class="bx bx-check-circle"></i> Exceptional Profitability Growth:</strong><br>
+                Net Profit grew by 56.2% YoY, significantly outpacing revenue growth (25%). This demonstrates excellent operating leverage and cost control in indirect administrative expenses.
+            </div>
+            <div class="p-3" style="background: var(--bg-primary); border-left: 4px solid var(--info); border-radius: var(--radius-sm);">
+                <strong style="color: var(--info);"><i class="bx bx-water"></i> Robust Liquidity Position:</strong><br>
+                Current Ratio of 2.4:1 indicates strong short-term debt-paying ability, comfortably above the standard 2:1 benchmark. Working capital management is highly efficient.
+            </div>
+            <div class="p-3" style="background: var(--bg-primary); border-left: 4px solid var(--warning); border-radius: var(--radius-sm);">
+                <strong style="color: var(--warning);"><i class="bx bx-shield"></i> Solvency & Capital Structure:</strong><br>
+                Debt-to-Equity ratio of 0.65:1 reflects a conservative financing structure with ample borrowing capacity for future capital expenditure or expansion.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

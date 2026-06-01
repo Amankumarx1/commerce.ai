@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Contact Support & Sales - Accounts.AI ERP{% endblock %}
+{% block content %}
+<div class="profile-header slide-down" style="padding: 32px; text-align: center;">
+    <h1><i class="bx bx-envelope text-gradient"></i> Get in Touch</h1>
+    <p>Have questions about campus licensing, custom integrations, or AI Copilot capabilities? We're here to help.</p>
+</div>
+<div class="glass-card slide-up p-5 mb-4" style="max-width: 600px; margin: 0 auto;">
+    <form onsubmit="event.preventDefault(); showToast('Your message has been sent to our sales & support team!', 'success');">
+        <div class="form-group mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Aman Kumar" required>
+        </div>
+        <div class="form-group mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" placeholder="aman@example.com" required>
+        </div>
+        <div class="form-group mb-3">
+            <label class="form-label">Institution / Company</label>
+            <input type="text" class="form-control" placeholder="APS College of Commerce" required>
+        </div>
+        <div class="form-group mb-4">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4" placeholder="We would like to request a live demo for our accounting department..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;"><i class="bx bx-send"></i> Send Message</button>
+    </form>
+</div>
+{% endblock %}

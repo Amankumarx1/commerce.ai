@@ -1,0 +1,276 @@
+<!-- Witty.cc Style Floating Glassmorphism Sidebar -->
+<aside class="glass-sidebar" id="main-sidebar">
+    <!-- Top Brand Header -->
+    <div class="sidebar-brand mb-2 flex-between" style="width: 100%;">
+        {% if session.get('user_id') %}
+            {% set brand_url = url_for('dashboard_' + session.get('user_role', 'student')) %}
+        {% else %}
+            {% set brand_url = url_for('landing_index') %}
+        {% endif %}
+        <a href="{{ brand_url }}" class="flex-center gap-2" style="text-decoration: none; color: inherit;">
+            <div class="sidebar-brand-dot"></div>
+            <span class="sidebar-brand-text">Accounts<span class="text-gradient">.AI</span></span>
+        </a>
+        <button type="button" class="sidebar-collapse-toggle-btn" onclick="toggleSidebarCollapse()" style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; transition: transform 0.3s ease; padding: 4px;">
+            <i class="bx bx-chevron-left" id="sidebar-collapse-icon"></i>
+        </button>
+    </div>
+
+    <!-- User Profile Card -->
+    <div class="sidebar-profile mb-3">
+        <div class="sidebar-profile-avatar">
+            {{ session.get('user_name', 'S')[0] }}
+        </div>
+        <div class="sidebar-profile-info">
+            <h3 class="sidebar-profile-name">{{ session.get('user_name', 'Aman Kumar') }}</h3>
+            <span class="sidebar-profile-role">{{ session.get('user_role', 'Product Designer') }}</span>
+        </div>
+    </div>
+
+    <!-- Responsive Mobile-Only Selectors for ERP System -->
+    <div class="sidebar-mobile-selectors mb-3">
+        <div class="form-group mb-2">
+            <label class="form-label" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Financial Year</label>
+            <select class="form-select" style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.85rem; padding: 6px 12px; cursor: pointer; width: 100%;">
+                <option value="FY2025-26" selected>FY 2025-26</option>
+                <option value="FY2026-27">FY 2026-27</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Company Profile</label>
+            <select class="form-select" onchange="handleCompanySwitch(this.value)" style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.85rem; padding: 6px 12px; cursor: pointer; width: 100%;">
+                <option value="1" {% if active_company and active_company.id == 1 %}selected{% endif %}>Accounts.AI Global</option>
+                <option value="2" {% if active_company and active_company.id == 2 %}selected{% endif %}>Fintech Edu Labs</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="sidebar-section mb-3">
+        <p class="sidebar-section-title">Main</p>
+        <a href="{{ url_for('dashboard_' + session.get('user_role', 'student')) }}" class="sidebar-link {% if request.endpoint and request.endpoint.startswith('dashboard_') %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-grid-alt"></i> <span class="sidebar-label">Dashboard</span></div>
+        </a>
+        <a href="{{ url_for('ai_assistant_page') }}" class="sidebar-link {% if request.endpoint == 'ai_assistant_page' %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-bot"></i> <span class="sidebar-label">AI Tutor</span></div>
+            <span class="badge badge-primary" style="font-size:0.65rem; background: rgba(255,255,255,0.1); color: white; border: none;">AI</span>
+        </a>
+    </div>
+
+    <!-- Accounting Lab (Workflow Oriented) -->
+    <div class="sidebar-section mb-3">
+        <p class="sidebar-section-title">Accounting Lab</p>
+
+        <!-- 1. Learning Dropdown -->
+        {% set learning_active = request.endpoint in ['learn_journal', 'learn_ledger', 'learn_trial_balance', 'learn_final_accounts', 'learn_cash_book', 'learn_brs', 'learn_gst'] %}
+        <div class="sidebar-dropdown {% if learning_active %}open{% endif %}">
+            <button type="button" class="sidebar-link dropdown-btn flex-between {% if learning_active %}active{% endif %}" onclick="toggleSidebarDropdown(this)">
+                <div class="flex-center gap-2"><i class="bx bx-book-open"></i> <span class="sidebar-label">Learning</span></div>
+                <i class="bx bx-chevron-right dropdown-arrow"></i>
+            </button>
+            <div class="sidebar-submenu {% if not learning_active %}submenu-hidden{% endif %}">
+                <a href="{{ url_for('learn_journal') }}" class="submenu-link {% if request.endpoint == 'learn_journal' %}active{% endif %}"><i class="bx bx-circle"></i> Journal</a>
+                <a href="{{ url_for('learn_ledger') }}" class="submenu-link {% if request.endpoint == 'learn_ledger' %}active{% endif %}"><i class="bx bx-circle"></i> Ledger</a>
+                <a href="{{ url_for('learn_trial_balance') }}" class="submenu-link {% if request.endpoint == 'learn_trial_balance' %}active{% endif %}"><i class="bx bx-circle"></i> Trial Balance</a>
+                <a href="{{ url_for('learn_final_accounts') }}" class="submenu-link {% if request.endpoint == 'learn_final_accounts' %}active{% endif %}"><i class="bx bx-circle"></i> Final Accounts</a>
+                <a href="{{ url_for('learn_cash_book') }}" class="submenu-link {% if request.endpoint == 'learn_cash_book' %}active{% endif %}"><i class="bx bx-circle"></i> Cash Book</a>
+                <a href="{{ url_for('learn_brs') }}" class="submenu-link {% if request.endpoint == 'learn_brs' %}active{% endif %}"><i class="bx bx-circle"></i> BRS</a>
+                <a href="{{ url_for('learn_gst') }}" class="submenu-link {% if request.endpoint == 'learn_gst' %}active{% endif %}"><i class="bx bx-circle"></i> GST</a>
+            </div>
+        </div>
+
+        <!-- 2. Practice Dropdown -->
+        {% set practice_active = request.endpoint in ['practice_journal', 'practice_ledger', 'practice_trial_balance', 'practice_final_accounts', 'practice_gst'] %}
+        <div class="sidebar-dropdown {% if practice_active %}open{% endif %}">
+            <button type="button" class="sidebar-link dropdown-btn flex-between {% if practice_active %}active{% endif %}" onclick="toggleSidebarDropdown(this)">
+                <div class="flex-center gap-2"><i class="bx bx-edit"></i> <span class="sidebar-label">Practice</span></div>
+                <i class="bx bx-chevron-right dropdown-arrow"></i>
+            </button>
+            <div class="sidebar-submenu {% if not practice_active %}submenu-hidden{% endif %}">
+                <a href="{{ url_for('practice_journal') }}" class="submenu-link {% if request.endpoint == 'practice_journal' %}active{% endif %}"><i class="bx bx-circle"></i> Journal Practice</a>
+                <a href="{{ url_for('practice_ledger') }}" class="submenu-link {% if request.endpoint == 'practice_ledger' %}active{% endif %}"><i class="bx bx-circle"></i> Ledger Practice</a>
+                <a href="{{ url_for('practice_trial_balance') }}" class="submenu-link {% if request.endpoint == 'practice_trial_balance' %}active{% endif %}"><i class="bx bx-circle"></i> Trial Balance Practice</a>
+                <a href="{{ url_for('practice_final_accounts') }}" class="submenu-link {% if request.endpoint == 'practice_final_accounts' %}active{% endif %}"><i class="bx bx-circle"></i> Final Accounts Practice</a>
+                <a href="{{ url_for('practice_gst') }}" class="submenu-link {% if request.endpoint == 'practice_gst' %}active{% endif %}"><i class="bx bx-circle"></i> GST Practice</a>
+            </div>
+        </div>
+
+        <!-- 3. Simulations Dropdown -->
+        {% set sim_active = request.endpoint in ['simulation_ledger', 'simulation_final_accounts', 'simulation_business', 'simulation_tally'] %}
+        <div class="sidebar-dropdown {% if sim_active %}open{% endif %}">
+            <button type="button" class="sidebar-link dropdown-btn flex-between {% if sim_active %}active{% endif %}" onclick="toggleSidebarDropdown(this)">
+                <div class="flex-center gap-2"><i class="bx bx-laptop"></i> <span class="sidebar-label">Simulations</span></div>
+                <i class="bx bx-chevron-right dropdown-arrow"></i>
+            </button>
+            <div class="sidebar-submenu {% if not sim_active %}submenu-hidden{% endif %}">
+                <a href="{{ url_for('simulation_ledger') }}" class="submenu-link {% if request.endpoint == 'simulation_ledger' %}active{% endif %}"><i class="bx bx-circle"></i> Ledger Sim</a>
+                <a href="{{ url_for('simulation_final_accounts') }}" class="submenu-link {% if request.endpoint == 'simulation_final_accounts' %}active{% endif %}"><i class="bx bx-circle"></i> Final Account Builder</a>
+                <a href="{{ url_for('simulation_business') }}" class="submenu-link {% if request.endpoint == 'simulation_business' %}active{% endif %}"><i class="bx bx-circle"></i> Business Simulator</a>
+                <a href="{{ url_for('simulation_tally') }}" class="submenu-link {% if request.endpoint == 'simulation_tally' %}active{% endif %}"><i class="bx bx-circle"></i> Tally ERP Sim</a>
+            </div>
+        </div>
+
+        <!-- 4. ERP Ecosystem Dropdown -->
+        {% set erp_active = request.endpoint in ['erp_inventory', 'erp_payroll', 'erp_banking', 'erp_debtors_creditors', 'erp_assets', 'erp_gst_center', 'erp_audit', 'erp_budget'] %}
+        <div class="sidebar-dropdown {% if erp_active %}open{% endif %}">
+            <button type="button" class="sidebar-link dropdown-btn flex-between {% if erp_active %}active{% endif %}" onclick="toggleSidebarDropdown(this)">
+                <div class="flex-center gap-2"><i class="bx bx-buildings"></i> <span class="sidebar-label">ERP Modules</span></div>
+                <i class="bx bx-chevron-right dropdown-arrow"></i>
+            </button>
+            <div class="sidebar-submenu {% if not erp_active %}submenu-hidden{% endif %}">
+                <a href="{{ url_for('erp_inventory') }}" class="submenu-link {% if request.endpoint == 'erp_inventory' %}active{% endif %}"><i class="bx bx-circle"></i> Inventory Management</a>
+                <a href="{{ url_for('erp_payroll') }}" class="submenu-link {% if request.endpoint == 'erp_payroll' %}active{% endif %}"><i class="bx bx-circle"></i> Payroll System</a>
+                <a href="{{ url_for('erp_banking') }}" class="submenu-link {% if request.endpoint == 'erp_banking' %}active{% endif %}"><i class="bx bx-circle"></i> Banking Module</a>
+                <a href="{{ url_for('erp_debtors_creditors') }}" class="submenu-link {% if request.endpoint == 'erp_debtors_creditors' %}active{% endif %}"><i class="bx bx-circle"></i> Debtors & Creditors</a>
+                <a href="{{ url_for('erp_assets') }}" class="submenu-link {% if request.endpoint == 'erp_assets' %}active{% endif %}"><i class="bx bx-circle"></i> Asset Management</a>
+                <a href="{{ url_for('erp_gst_center') }}" class="submenu-link {% if request.endpoint == 'erp_gst_center' %}active{% endif %}"><i class="bx bx-circle"></i> GST Filing Center</a>
+                <a href="{{ url_for('erp_audit') }}" class="submenu-link {% if request.endpoint == 'erp_audit' %}active{% endif %}"><i class="bx bx-circle"></i> Audit & Rectification</a>
+                <a href="{{ url_for('erp_budget') }}" class="submenu-link {% if request.endpoint == 'erp_budget' %}active{% endif %}"><i class="bx bx-circle"></i> Budget Planning</a>
+            </div>
+        </div>
+
+        <!-- 5. Advanced Intelligence & Exams -->
+        {% set adv_active = request.endpoint in ['analytics_financial_intelligence', 'exam_practical_engine', 'gamification_league_rankings'] %}
+        <div class="sidebar-dropdown {% if adv_active %}open{% endif %}">
+            <button type="button" class="sidebar-link dropdown-btn flex-between {% if adv_active %}active{% endif %}" onclick="toggleSidebarDropdown(this)">
+                <div class="flex-center gap-2"><i class="bx bx-bulb"></i> <span class="sidebar-label">Intelligence & Exams</span></div>
+                <i class="bx bx-chevron-right dropdown-arrow"></i>
+            </button>
+            <div class="sidebar-submenu {% if not adv_active %}submenu-hidden{% endif %}">
+                <a href="{{ url_for('analytics_financial_intelligence') }}" class="submenu-link {% if request.endpoint == 'analytics_financial_intelligence' %}active{% endif %}"><i class="bx bx-circle"></i> Financial Intelligence</a>
+                <a href="{{ url_for('exam_practical_engine') }}" class="submenu-link {% if request.endpoint == 'exam_practical_engine' %}active{% endif %}"><i class="bx bx-circle"></i> Practical Exam Engine</a>
+                <a href="{{ url_for('gamification_league_rankings') }}" class="submenu-link {% if request.endpoint == 'gamification_league_rankings' %}active{% endif %}"><i class="bx bx-circle"></i> Commerce League</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Workspace (Conditional) -->
+    {% if session.get('user_role') == 'teacher' or session.get('user_role') == 'admin' %}
+    <div class="sidebar-section mb-3">
+        <p class="sidebar-section-title" style="color: var(--accent-secondary);">Teacher Workspace</p>
+        <a href="{{ url_for('teacher_classes') }}" class="sidebar-link {% if request.endpoint == 'teacher_classes' %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-group"></i> <span class="sidebar-label">Manage Classes</span></div>
+        </a>
+        <a href="{{ url_for('teacher_assignments') }}" class="sidebar-link {% if request.endpoint == 'teacher_assignments' %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-task"></i> <span class="sidebar-label">Assignments</span></div>
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Admin Workspace (Conditional) -->
+    {% if session.get('user_role') == 'admin' %}
+    <div class="sidebar-section mb-3">
+        <p class="sidebar-section-title" style="color: var(--danger);">Admin</p>
+        <a href="{{ url_for('admin_panel_page') }}" class="sidebar-link {% if request.endpoint == 'admin_panel_page' %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-shield-quarter"></i> <span class="sidebar-label">Admin Panel</span></div>
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Analytics & Settings -->
+    <div class="sidebar-section mb-4">
+        <p class="sidebar-section-title">Personal</p>
+        <a href="{{ url_for('reports_page') }}" class="sidebar-link {% if request.endpoint == 'reports_page' %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-chart"></i> <span class="sidebar-label">Reports</span></div>
+        </a>
+        <a href="{{ url_for('profile_page') }}" class="sidebar-link {% if request.endpoint == 'profile_page' %}active{% endif %}">
+            <div class="flex-center gap-2"><i class="bx bx-user"></i> <span class="sidebar-label">Profile</span></div>
+        </a>
+    </div>
+
+    <!-- Bottom Widget Card matching Witty.cc -->
+    <div class="sidebar-widget">
+        <div class="flex-between mb-2">
+            <i class="bx bx-bot" style="font-size: 1.6rem;"></i>
+        </div>
+        <h4>AI Tutor Active</h4>
+        <p>Interactive real-time accounting guidance enabled.</p>
+    </div>
+
+    <!-- Crisp White Logout Button matching Witty.cc -->
+    <a href="{{ url_for('auth_logout') }}" class="sidebar-logout">
+        <i class="bx bx-log-out" style="font-size: 1.25rem;"></i>
+        <span>Logout</span>
+    </a>
+</aside>
+
+<script>
+function toggleSidebarDropdown(btn) {
+    const dropdown = btn.closest('.sidebar-dropdown');
+    const submenu = dropdown.querySelector('.sidebar-submenu');
+    const sidebar = document.getElementById('main-sidebar');
+    
+    // If sidebar is collapsed in desktop mode, expand it first
+    if (sidebar && sidebar.classList.contains('collapsed')) {
+        sidebar.classList.remove('collapsed');
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) mainContent.classList.remove('expanded');
+        const icon = document.getElementById('sidebar-collapse-icon');
+        if (icon) icon.className = 'bx bx-chevron-left';
+        localStorage.setItem('sidebarCollapsed', 'false');
+    }
+
+    dropdown.classList.toggle('open');
+    if (dropdown.classList.contains('open')) {
+        submenu.classList.remove('submenu-hidden');
+        submenu.style.display = 'flex';
+    } else {
+        submenu.classList.add('submenu-hidden');
+        submenu.style.display = 'none';
+    }
+}
+
+function toggleSidebarCollapse() {
+    const sidebar = document.getElementById('main-sidebar');
+    const mainContent = document.querySelector('.main-content');
+    const icon = document.getElementById('sidebar-collapse-icon');
+    
+    if (sidebar) {
+        sidebar.classList.toggle('collapsed');
+        if (sidebar.classList.contains('collapsed')) {
+            if (mainContent) mainContent.classList.add('expanded');
+            if (icon) icon.className = 'bx bx-chevron-right';
+            localStorage.setItem('sidebarCollapsed', 'true');
+        } else {
+            if (mainContent) mainContent.classList.remove('expanded');
+            if (icon) icon.className = 'bx bx-chevron-left';
+            localStorage.setItem('sidebarCollapsed', 'false');
+        }
+    }
+}
+
+// Restore sidebar state on load
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.getElementById('main-sidebar');
+    const mainContent = document.querySelector('.main-content');
+    const icon = document.getElementById('sidebar-collapse-icon');
+    const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+    
+    if (window.innerWidth > 992 && isCollapsed && sidebar) {
+        sidebar.classList.add('collapsed');
+        if (mainContent) mainContent.classList.add('expanded');
+        if (icon) icon.className = 'bx bx-chevron-right';
+    }
+
+    // Touch gesture swipe-to-close drawer logic
+    if (sidebar) {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        sidebar.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        sidebar.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (window.innerWidth <= 992 && sidebar.classList.contains('open')) {
+                if (touchStartX - touchEndX > 50) { // Swiped left by at least 50px
+                    sidebar.classList.remove('open');
+                    const overlay = document.getElementById('sidebar-overlay');
+                    if (overlay) overlay.classList.remove('active');
+                }
+            }
+        }, { passive: true });
+    }
+});
+</script>

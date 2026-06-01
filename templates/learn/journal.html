@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Learn Journalizing - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-book-open text-gradient"></i> Journalizing & Golden Rules</h1>
+        <p>The Journal is the primary book of original entry where business transactions are recorded in chronological order.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Interactive Journal Builder -->
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-edit text-gradient"></i> Interactive Journal Voucher Builder</h3>
+            <button id="add-row-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-plus"></i> Add Entry Line</button>
+        </div>
+
+        <form id="journal-form">
+            <div class="table-responsive mb-2" style="overflow: visible;">
+                <table class="table journal-table" style="margin-bottom: 0;">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Date</th>
+                            <th style="width: 40%;">Particulars / Account Title</th>
+                            <th style="width: 15%;" class="text-right">Debit (₹)</th>
+                            <th style="width: 15%;" class="text-right">Credit (₹)</th>
+                            <th style="width: 15%;" class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="journal-rows">
+                        <!-- Row 1 -->
+                        <tr class="journal-row slide-down">
+                            <td style="width: 15%;">
+                                <input type="date" class="form-control j-date" value="2026-05-16" style="width: 100%;">
+                            </td>
+                            <td style="width: 40%;">
+                                <input type="text" class="form-control j-title" placeholder="Cash A/c" value="Cash A/c" style="width: 100%;">
+                            </td>
+                            <td style="width: 15%;">
+                                <input type="number" class="form-control j-debit text-right" placeholder="Debit (₹)" value="500000" style="width: 100%;" min="0" step="0.01">
+                            </td>
+                            <td style="width: 15%;">
+                                <input type="number" class="form-control j-credit text-right" placeholder="Credit (₹)" style="width: 100%;" min="0" step="0.01">
+                            </td>
+                            <td style="width: 15%;" class="text-center">
+                                <button type="button" class="btn btn-danger remove-row" style="padding: 6px 12px;" disabled><i class="bx bx-trash"></i></button>
+                            </td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="journal-row slide-down">
+                            <td style="width: 15%;">
+                                <input type="date" class="form-control j-date" value="2026-05-16" style="width: 100%;">
+                            </td>
+                            <td style="width: 40%;">
+                                <input type="text" class="form-control j-title indent-credit" placeholder="To Capital A/c" value="Capital A/c" style="width: 100%;">
+                            </td>
+                            <td style="width: 15%;">
+                                <input type="number" class="form-control j-debit text-right" placeholder="Debit (₹)" style="width: 100%;" min="0" step="0.01">
+                            </td>
+                            <td style="width: 15%;">
+                                <input type="number" class="form-control j-credit text-right" placeholder="Credit (₹)" value="500000" style="width: 100%;" min="0" step="0.01">
+                            </td>
+                            <td style="width: 15%;" class="text-center">
+                                <button type="button" class="btn btn-danger remove-row" style="padding: 6px 12px;" disabled><i class="bx bx-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="text" id="narration" class="form-control narration" placeholder="Narration: (Being business started with cash)">
+            </div>
+
+            <!-- Tally Status & Submit -->
+            <div class="flex-between mb-3" style="background: var(--bg-primary); padding: 16px 24px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div class="flex-center gap-2">
+                    <span style="font-weight: 600;">Voucher Status:</span>
+                    <div id="tally-status"><span class="badge badge-success"><i class="bx bx-check-circle"></i> Tallied</span></div>
+                </div>
+                <div class="flex-center gap-4">
+                    <div><span style="color: var(--text-secondary); font-size: 0.85rem;">Total Debit:</span> <strong id="total-debit" style="font-size: 1.1rem;">₹500000.00</strong></div>
+                    <div><span style="color: var(--text-secondary); font-size: 0.85rem;">Total Credit:</span> <strong id="total-credit" style="font-size: 1.1rem;">₹500000.00</strong></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-check-double"></i> Post Voucher to General Ledger</button>
+        </form>
+    </div>
+
+    <!-- Golden Rules & AI Help -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+            <h3 class="mb-2"><i class="bx bx-bulb text-gradient"></i> Golden Rules Refresher</h3>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border-left: 4px solid var(--accent-primary);">
+                    <h4 style="margin-bottom: 4px; color: var(--accent-primary);">Personal Accounts</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Debit the Receiver • Credit the Giver</p>
+                </div>
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border-left: 4px solid var(--success);">
+                    <h4 style="margin-bottom: 4px; color: var(--success);">Real Accounts</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Debit what comes in • Credit what goes out</p>
+                </div>
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border-left: 4px solid var(--warning);">
+                    <h4 style="margin-bottom: 4px; color: var(--warning);">Nominal Accounts</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Debit all expenses & losses • Credit all incomes & gains</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+            <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> Ask AI Tutor</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Unsure which account to debit or credit? Ask the AI Tutor for instant transaction analysis!</p>
+            <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

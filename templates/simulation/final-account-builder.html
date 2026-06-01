@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Interactive Final Account Builder - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-pie-chart-alt-2 text-gradient"></i> Interactive Final Account Builder</h1>
+        <p>Drag and drop Trial Balance items into their correct financial statement categories. Receive instant AI validation, error corrections, and real-time GP/NP calculations.</p>
+    </div>
+</div>
+
+<!-- Drag & Drop Workspace -->
+<div class="dashboard-grid-large mb-4">
+    <!-- Unallocated Trial Balance Items (Draggable Source) -->
+    <div class="glass-card slide-up" style="animation-delay: 0.1s;">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> Unallocated Trial Balance Items</h3>
+            <span class="badge badge-primary">Drag items into the drop zones below</span>
+        </div>
+        
+        <div id="tb-source-items" style="display: flex; flex-wrap: wrap; gap: 12px; min-height: 100px; padding: 16px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 2px dashed var(--border-color); align-items: center; justify-content: center; width: 100%;">
+            <div id="tb-loader" class="flex-center gap-2" style="color: var(--text-muted); width: 100%; height: 60px;">
+                <i class="bx bx-loader-alt bx-spin" style="font-size: 1.5rem; color: var(--accent-primary);"></i>
+                <span>Extracting live Trial Balance entries from general ledger...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 6 Drop Zones Grid -->
+<div class="dashboard-grid mb-4" style="grid-template-columns: repeat(3, 1fr) !important; gap: 24px;">
+    <!-- 1. Trading Debit -->
+    <div class="glass-card drop-zone-card slide-up" style="animation-delay: 0.2s; display: flex; flex-direction: column;">
+        <h4 class="mb-2 flex-between" style="color: var(--info); font-size: 1rem;">
+            <span>Trading A/c (Debit)</span> <i class="bx bx-trending-down"></i>
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Direct expenses & opening stock</p>
+        <div class="drop-zone p-3" data-zone="trading_dr" style="flex: 1; min-height: 140px; background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- 2. Trading Credit -->
+    <div class="glass-card drop-zone-card slide-up" style="animation-delay: 0.3s; display: flex; flex-direction: column;">
+        <h4 class="mb-2 flex-between" style="color: var(--success); font-size: 1rem;">
+            <span>Trading A/c (Credit)</span> <i class="bx bx-trending-up"></i>
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Direct revenues & closing stock</p>
+        <div class="drop-zone p-3" data-zone="trading_cr" style="flex: 1; min-height: 140px; background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- 3. P&L Debit -->
+    <div class="glass-card drop-zone-card slide-up" style="animation-delay: 0.4s; display: flex; flex-direction: column;">
+        <h4 class="mb-2 flex-between" style="color: var(--warning); font-size: 1rem;">
+            <span>P&L A/c (Debit)</span> <i class="bx bx-down-arrow-circle"></i>
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Indirect operating expenses</p>
+        <div class="drop-zone p-3" data-zone="pl_dr" style="flex: 1; min-height: 140px; background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- 4. P&L Credit -->
+    <div class="glass-card drop-zone-card slide-up" style="animation-delay: 0.5s; display: flex; flex-direction: column;">
+        <h4 class="mb-2 flex-between" style="color: var(--success); font-size: 1rem;">
+            <span>P&L A/c (Credit)</span> <i class="bx bx-up-arrow-circle"></i>
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Other indirect incomes</p>
+        <div class="drop-zone p-3" data-zone="pl_cr" style="flex: 1; min-height: 140px; background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- 5. Assets -->
+    <div class="glass-card drop-zone-card slide-up" style="animation-delay: 0.6s; display: flex; flex-direction: column;">
+        <h4 class="mb-2 flex-between" style="color: var(--info); font-size: 1rem;">
+            <span>Balance Sheet (Assets)</span> <i class="bx bx-building"></i>
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Fixed & current resources</p>
+        <div class="drop-zone p-3" data-zone="asset" style="flex: 1; min-height: 140px; background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+
+    <!-- 6. Liabilities -->
+    <div class="glass-card drop-zone-card slide-up" style="animation-delay: 0.7s; display: flex; flex-direction: column;">
+        <h4 class="mb-2 flex-between" style="color: var(--danger); font-size: 1rem;">
+            <span>Balance Sheet (Liabilities)</span> <i class="bx bx-building-house"></i>
+        </h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Obligations & capital</p>
+        <div class="drop-zone p-3" data-zone="liability" style="flex: 1; min-height: 140px; background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+</div>
+
+<!-- Live Results & AI Guidance Panel -->
+<div class="dashboard-grid" style="grid-template-columns: 1fr 1fr !important; gap: 24px;">
+    <!-- Live Calculations -->
+    <div class="glass-card slide-up" style="animation-delay: 0.8s;">
+        <h3 class="mb-3"><i class="bx bx-calculator text-gradient"></i> Live Financial Calculations</h3>
+        <div class="flex-between mb-2 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+            <span>Gross Profit (Trading A/c):</span>
+            <strong id="calc-gp" style="color: var(--info); font-size: 1.1rem;">₹0.00</strong>
+        </div>
+        <div class="flex-between mb-2 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+            <span>Net Profit (P&L A/c):</span>
+            <strong id="calc-np" style="color: var(--success); font-size: 1.1rem;">₹0.00</strong>
+        </div>
+        <div class="flex-between mb-2 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+            <span>Total Assets:</span>
+            <strong id="calc-assets" style="font-size: 1.1rem;">₹0.00</strong>
+        </div>
+        <div class="flex-between mb-3 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+            <span>Total Liabilities + Capital:</span>
+            <strong id="calc-liabilities" style="font-size: 1.1rem;">₹0.00</strong>
+        </div>
+        <div class="flex-between p-3" style="background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <span style="font-weight: 600;">Balance Sheet Tally:</span>
+            <div id="calc-status"><span class="badge badge-warning">Pending Allocation</span></div>
+        </div>
+    </div>
+
+    <!-- AI Accounting Intelligence Box -->
+    <div class="glass-card slide-up" style="animation-delay: 0.9s; display: flex; flex-direction: column;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> AI Accounting Intelligence</h3>
+        <div id="ai-feedback-box" style="flex: 1; background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; color: var(--text-secondary);">
+            <div class="p-3" style="background: var(--bg-primary); border-left: 4px solid var(--info); border-radius: var(--radius-sm);">
+                <strong style="color: var(--text-primary);">AI Tutor Guidance:</strong><br>
+                Drag items from the unallocated box above into their appropriate financial statements. I will monitor your classifications in real time!
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/final-accounts.js') }}"></script>
+{% endblock %}

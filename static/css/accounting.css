@@ -1,0 +1,7 @@
+@import url('tables.css');
+
+/* Specific Styles for Journal, Ledger, Trial Balance & Final Accounts */
+.accounting-table th {
+    background: var(--bg-secondary);
+    color: var(--accent-primary);
+}

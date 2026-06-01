@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block title %}Journal Practice Set - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-edit text-gradient"></i> Journalizing Simulator & Lab</h1>
+        <p>Experience an interactive accounting operating system. Practice live voucher entries with real-time AI hints, account type detection, and auto-tally validation.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Left Column / Main Area: Voucher Builder Simulator -->
+    <div style="display: flex; flex-direction: column; gap: 32px;">
+        
+        <!-- Part 1: Interactive Journal Voucher Practice Builder -->
+        <div class="glass-card slide-up" id="voucher-card">
+            
+            <!-- Transaction Question Panel -->
+            <div class="transaction-question-panel mb-4 p-4" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%); border-left: 4px solid var(--accent-primary); border-radius: var(--radius-md); box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <div class="flex-between mb-2">
+                    <span class="badge badge-primary" style="font-size: 0.8rem; padding: 4px 8px;"><i class="bx bx-task"></i> Active Transaction Problem</span>
+                    <button type="button" id="next-problem-btn" class="btn btn-secondary btn-sm" style="padding: 4px 12px; font-size: 0.8rem;"><i class="bx bx-refresh"></i> Load Next Problem</button>
+                </div>
+                <h3 id="problem-statement" style="color: var(--text-primary); font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 8px;">
+                    Started business with cash ₹5,00,000 and machinery ₹2,00,000.
+                </h3>
+                <p id="problem-hint" style="color: var(--text-secondary); font-size: 0.95rem;">
+                    <i class="bx bx-bulb text-gradient"></i> <strong>AI Hint:</strong> Debit the incoming assets (Cash A/c, Machinery A/c) and credit Capital A/c.
+                </p>
+            </div>
+
+            <div class="flex-between mb-3">
+                <div>
+                    <span class="badge badge-primary mb-1">Practical Simulator</span>
+                    <h3><i class="bx bx-table text-gradient"></i> Live Journal Voucher Entry</h3>
+                </div>
+                <button type="button" id="add-row-btn" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;"><i class="bx bx-plus"></i> Add Entry Line</button>
+            </div>
+
+            <form id="journal-form">
+                <div class="table-responsive mb-3" style="overflow: visible;">
+                    <table class="table journal-table" style="margin-bottom: 0;">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Date</th>
+                                <th style="width: 40%;">Particulars / Account Title</th>
+                                <th style="width: 15%;" class="text-right">Debit (₹)</th>
+                                <th style="width: 15%;" class="text-right">Credit (₹)</th>
+                                <th style="width: 15%;" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="journal-rows">
+                            <!-- Row 1 -->
+                            <tr class="journal-row slide-down">
+                                <td style="width: 15%;">
+                                    <input type="date" class="form-control j-date" required>
+                                </td>
+                                <td style="width: 40%; position: relative;">
+                                    <div class="input-group" style="position: relative;">
+                                        <input type="text" class="form-control j-title" placeholder="e.g. Cash A/c" required autocomplete="off">
+                                        <div class="autocomplete-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-secondary); border: 1px solid var(--accent-primary); border-radius: var(--radius-sm); box-shadow: 0 8px 25px rgba(0,0,0,0.5); z-index: 1000; max-height: 200px; overflow-y: auto;"></div>
+                                    </div>
+                                    <div class="account-type-badge mt-1" style="display: none;">
+                                        <span class="badge badge-info" style="font-size: 0.75rem;"></span>
+                                    </div>
+                                </td>
+                                <td style="width: 15%;">
+                                    <input type="number" class="form-control j-debit text-right" placeholder="0.00" min="0" step="0.01">
+                                </td>
+                                <td style="width: 15%;">
+                                    <input type="number" class="form-control j-credit text-right" placeholder="0.00" min="0" step="0.01">
+                                </td>
+                                <td style="width: 15%;" class="text-center">
+                                    <button type="button" class="btn btn-danger remove-row" style="padding: 6px 12px;" title="Remove Row"><i class="bx bx-trash"></i></button>
+                                </td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="journal-row slide-down">
+                                <td style="width: 15%;">
+                                    <input type="date" class="form-control j-date" required>
+                                </td>
+                                <td style="width: 40%; position: relative;">
+                                    <div class="input-group" style="position: relative;">
+                                        <input type="text" class="form-control j-title indent-credit" placeholder="e.g. To Capital A/c" required autocomplete="off">
+                                        <div class="autocomplete-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-secondary); border: 1px solid var(--accent-primary); border-radius: var(--radius-sm); box-shadow: 0 8px 25px rgba(0,0,0,0.5); z-index: 1000; max-height: 200px; overflow-y: auto;"></div>
+                                    </div>
+                                    <div class="account-type-badge mt-1" style="display: none;">
+                                        <span class="badge badge-info" style="font-size: 0.75rem;"></span>
+                                    </div>
+                                </td>
+                                <td style="width: 15%;">
+                                    <input type="number" class="form-control j-debit text-right" placeholder="0.00" min="0" step="0.01">
+                                </td>
+                                <td style="width: 15%;">
+                                    <input type="number" class="form-control j-credit text-right" placeholder="0.00" min="0" step="0.01">
+                                </td>
+                                <td style="width: 15%;" class="text-center">
+                                    <button type="button" class="btn btn-danger remove-row" style="padding: 6px 12px;" title="Remove Row"><i class="bx bx-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-group mb-3">
+                    <input type="text" id="narration" class="form-control narration" placeholder="Narration: (Being business started with cash and machinery)">
+                </div>
+
+                <!-- Tally Status & Totals -->
+                <div class="flex-between mb-3 p-4" id="tally-panel" style="background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border-color); transition: all 0.3s ease;">
+                    <div class="flex-center gap-2">
+                        <span style="font-weight: 600; font-size: 1.1rem;">Voucher Status:</span>
+                        <div id="tally-status"><span class="badge badge-warning"><i class="bx bx-time-five"></i> Enter Amounts</span></div>
+                    </div>
+                    <div class="flex-center gap-4">
+                        <div><span style="color: var(--text-secondary); font-size: 0.9rem;">Total Debit:</span> <strong id="total-debit" style="font-size: 1.25rem; font-variant-numeric: tabular-nums;">₹0.00</strong></div>
+                        <div><span style="color: var(--text-secondary); font-size: 0.9rem;">Total Credit:</span> <strong id="total-credit" style="font-size: 1.25rem; font-variant-numeric: tabular-nums;">₹0.00</strong></div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-voucher-btn" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 1.1rem; font-weight: 700; box-shadow: 0 4px 20px var(--accent-glow);"><i class="bx bx-check-double"></i> Submit Voucher Entry</button>
+            </form>
+        </div>
+
+        <!-- Part 2: Interactive MCQ Theory Quiz -->
+        <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+            <div class="mb-3">
+                <span class="badge badge-info mb-1">Theory Assessment</span>
+                <h3><i class="bx bx-question-mark text-gradient"></i> Golden Rules Knowledge Check</h3>
+            </div>
+            
+            <form id="quiz-form">
+                {% for q in questions %}
+                <div class="question-card mb-4 p-3" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                    <h4 class="mb-2">{{ loop.index }}. {{ q.question_text }}</h4>
+                    <div class="options-grid" style="display: flex; flex-direction: column; gap: 8px;">
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="A" required>
+                            <span>A) {{ q.option_a }}</span>
+                        </label>
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="B">
+                            <span>B) {{ q.option_b }}</span>
+                        </label>
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="C">
+                            <span>C) {{ q.option_c }}</span>
+                        </label>
+                        <label class="form-control flex-center gap-1" style="justify-content: flex-start; cursor: pointer;">
+                            <input type="radio" name="q_{{ q.id }}" value="D">
+                            <span>D) {{ q.option_d }}</span>
+                        </label>
+                    </div>
+                    <div class="explanation mt-2" id="exp_{{ q.id }}" style="display: none; padding: 10px; background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success); border-radius: var(--radius-sm); font-size: 0.9rem;">
+                        <strong>Explanation:</strong> {{ q.explanation }}
+                    </div>
+                </div>
+                {% else %}
+                <p style="color: var(--text-secondary);">No questions available for this practice set yet.</p>
+                {% endfor %}
+
+                {% if questions %}
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-check-double"></i> Submit Practice Quiz</button>
+                {% endif %}
+            </form>
+
+            <div id="quiz-result" class="mt-4 p-3 text-center slide-up" style="display: none; background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <h3 class="mb-1">Quiz Score: <span id="score-text" class="text-gradient">0%</span></h3>
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">Your progress has been recorded successfully!</p>
+                <a href="{{ url_for('reports_page') }}" class="btn btn-secondary"><i class="bx bx-bar-chart"></i> View My Reports</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: AI Live Hints & Rules Summary -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        
+        <!-- Live AI Hints Panel -->
+        <div class="glass-card slide-up" id="ai-hints-panel" style="animation-delay: 0.1s; border: 1px solid var(--accent-primary); box-shadow: 0 8px 30px var(--accent-glow);">
+            <div class="flex-between mb-2">
+                <h3 style="font-size: 1.15rem;"><i class="bx bx-bot text-gradient"></i> AI Live Analysis</h3>
+                <span class="badge badge-primary pulse-glow" style="font-size: 0.7rem;">ACTIVE</span>
+            </div>
+            <div id="ai-hint-content" style="background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-sm); border-left: 3px solid var(--accent-primary); font-size: 0.95rem; color: var(--text-primary); line-height: 1.5;">
+                <p class="text-muted"><i class="bx bx-info-circle"></i> Start typing an account title (e.g., <strong>Cash A/c</strong> or <strong>Sales A/c</strong>) to receive real-time account classification and Golden Rule suggestions.</p>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+            <h3 class="mb-2"><i class="bx bx-bulb text-gradient"></i> Golden Rules</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary);">
+                <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--info);">
+                    <strong>Real Accounts (Assets):</strong><br> Debit what comes in, Credit what goes out.
+                </div>
+                <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--warning);">
+                    <strong>Personal Accounts (Persons/Entities):</strong><br> Debit the receiver, Credit the giver.
+                </div>
+                <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--success);">
+                    <strong>Nominal Accounts (Exp/Inc):</strong><br> Debit all expenses & losses, Credit all income & gains.
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+            <h3 class="mb-2"><i class="bx bx-support text-gradient"></i> Expert AI Tutor</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Stuck on a difficult compound entry? Ask the AI Tutor for a complete step-by-step breakdown!</p>
+            <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+        </div>
+    </div>
+</div>
+
+<!-- Load Journal JS -->
+<script src="{{ url_for('static', filename='js/journal.js') }}"></script>
+
+<script>
+document.getElementById('quiz-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    let correctCount = 0;
+    const questionsData = {{ questions|tojson }};
+
+    questionsData.forEach(q => {
+        const selected = formData.get(`q_${q.id}`);
+        const expDiv = document.getElementById(`exp_${q.id}`);
+        if (expDiv) expDiv.style.display = 'block';
+
+        if (selected === q.correct_option) {
+            correctCount++;
+        }
+    });
+
+    const score = Math.round((correctCount / questionsData.length) * 100);
+    document.getElementById('score-text').innerText = `${score}%`;
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('quiz-form').querySelector('button[type="submit"]').disabled = true;
+
+    // Submit progress to API
+    try {
+        await fetch('/api/practice/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ module_name: 'Journal Practice Set', score })
+        });
+        showToast("Practice set submitted and progress recorded!", "success");
+    } catch (err) {
+        showToast("Error recording progress.", "danger");
+    }
+});
+</script>
+{% endblock %}

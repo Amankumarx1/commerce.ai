@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block title %}Tally ERP Simulation - Accounts.AI{% endblock %}
+
+{% block extra_css %}
+<style>
+.tally-box {
+    background: #002b49;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    border: 4px solid #005580;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.tally-topbar {
+    background: #004066;
+    padding: 10px 20px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #005580;
+}
+
+.tally-body {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 450px;
+}
+
+.tally-sidebar {
+    background: #003354;
+    border-right: 2px solid #005580;
+    padding: 20px;
+}
+
+.tally-menu-title {
+    color: #ffff00;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: center;
+    border-bottom: 1px dashed #005580;
+    padding-bottom: 8px;
+}
+
+.tally-menu-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tally-menu-item:hover, .tally-menu-item.active {
+    background: #005580;
+    color: #ffff00;
+}
+
+.tally-screen {
+    padding: 24px;
+    display: none;
+}
+
+.tally-screen.active {
+    display: block;
+}
+
+.tally-input {
+    background: #004066;
+    border: 1px solid #005580;
+    color: #ffff00;
+    padding: 6px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    outline: none;
+    width: 200px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-desktop text-gradient"></i> Tally ERP / Prime Simulation</h1>
+        <p>Experience the industry-standard Tally accounting software interface. Practice navigating Gateway of Tally, voucher entries, and reports.</p>
+    </div>
+</div>
+
+<div class="tally-box slide-up mb-4">
+    <div class="tally-topbar">
+        <span>Tally ERP 9 Simulator - Accounts.AI</span>
+        <span>Ctrl + M: Gateway of Tally</span>
+    </div>
+
+    <div class="tally-body">
+        <!-- Gateway of Tally Sidebar -->
+        <div class="tally-sidebar">
+            <div class="tally-menu-title">GATEWAY OF TALLY</div>
+            
+            <p style="color: #88ccff; font-size: 0.8rem; margin-bottom: 8px;">Masters</p>
+            <div class="tally-menu-item" data-screen="screen-accounts"><span style="text-decoration: underline;">A</span>ccounts Info.</div>
+            <div class="tally-menu-item" data-screen="screen-inventory"><span style="text-decoration: underline;">I</span>nventory Info.</div>
+            
+            <p style="color: #88ccff; font-size: 0.8rem; margin: 16px 0 8px;">Transactions</p>
+            <div class="tally-menu-item active" data-screen="screen-voucher"><span style="text-decoration: underline;">V</span>oucher Entry (F7)</div>
+            
+            <p style="color: #88ccff; font-size: 0.8rem; margin: 16px 0 8px;">Reports</p>
+            <div class="tally-menu-item" data-screen="screen-bs"><span style="text-decoration: underline;">B</span>alance Sheet</div>
+            <div class="tally-menu-item" data-screen="screen-pl"><span style="text-decoration: underline;">P</span>rofit & Loss A/c</div>
+        </div>
+
+        <!-- Screens -->
+        <div class="tally-content">
+            <!-- Voucher Screen -->
+            <div class="tally-screen active" id="screen-voucher">
+                <div class="flex-between mb-3" style="border-bottom: 1px solid #005580; padding-bottom: 12px;">
+                    <h3 style="color: #ffff00;">Accounting Voucher Creation</h3>
+                    <span>No. 1 • Journal (F7)</span>
+                </div>
+                
+                <div class="mb-3 flex-between" style="max-class: 400px;">
+                    <label>Date:</label>
+                    <input type="text" class="tally-input" value="16-May-2026">
+                </div>
+
+                <div class="table-responsive mb-3" style="background: #003354; border-color: #005580;">
+                    <table class="table" style="color: white;">
+                        <thead>
+                            <tr style="background: #002b49; border-color: #005580;">
+                                <th style="color: #88ccff;">Dr/Cr</th>
+                                <th style="color: #88ccff;">Particulars</th>
+                                <th style="color: #88ccff; text-align: right;">Debit</th>
+                                <th style="color: #88ccff; text-align: right;">Credit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-color: #005580;">
+                                <td style="color: #ffff00;">Dr</td>
+                                <td>Cash A/c</td>
+                                <td class="text-right" style="color: #ffff00;">5,00,000.00</td>
+                                <td></td>
+                            </tr>
+                            <tr style="border-color: #005580;">
+                                <td style="color: #ffff00;">Cr</td>
+                                <td style="padding-left: 32px;">Capital A/c</td>
+                                <td></td>
+                                <td class="text-right" style="color: #ffff00;">5,00,000.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex-between">
+                    <div><span>Narration:</span> <input type="text" class="tally-input" style="width: 300px;" value="Started business with cash"></div>
+                    <button class="btn btn-primary" onclick="showToast('Voucher Accepted in Tally ERP Simulator!', 'success')"><i class="bx bx-check"></i> Accept (Yes/No)</button>
+                </div>
+            </div>
+
+            <!-- Accounts Info Screen -->
+            <div class="tally-screen" id="screen-accounts">
+                <h3 style="color: #ffff00; margin-bottom: 16px; border-bottom: 1px solid #005580; padding-bottom: 12px;">Accounts Info.</h3>
+                <p class="mb-2">1. Groups (Create / Display / Alter)</p>
+                <p class="mb-2">2. Ledgers (Create / Display / Alter)</p>
+                <p class="mb-2">3. Voucher Types</p>
+                <p style="color: #88ccff; margin-top: 24px;">Use Gateway of Tally sidebar to navigate back.</p>
+            </div>
+
+            <!-- Inventory Info Screen -->
+            <div class="tally-screen" id="screen-inventory">
+                <h3 style="color: #ffff00; margin-bottom: 16px; border-bottom: 1px solid #005580; padding-bottom: 12px;">Inventory Info.</h3>
+                <p class="mb-2">1. Stock Groups</p>
+                <p class="mb-2">2. Stock Items</p>
+                <p class="mb-2">3. Units of Measure</p>
+                <p style="color: #88ccff; margin-top: 24px;">Use Gateway of Tally sidebar to navigate back.</p>
+            </div>
+
+            <!-- Balance Sheet Screen -->
+            <div class="tally-screen" id="screen-bs">
+                <div class="flex-between mb-3" style="border-bottom: 1px solid #005580; padding-bottom: 12px;">
+                    <h3 style="color: #ffff00;">Balance Sheet</h3>
+                    <span>As at 16-May-2026</span>
+                </div>
+                
+                <div class="balance-sheet" style="color: white;">
+                    <div class="bs-side" style="background: #003354; border-color: #005580;">
+                        <div class="bs-header" style="background: #002b49; border-color: #005580; color: #88ccff;"><span>Liabilities</span><span>Amount</span></div>
+                        <div class="bs-row" style="border-color: #005580;"><span>Capital Account</span><span style="color: #ffff00;">5,00,000.00</span></div>
+                        <div class="bs-row" style="border-color: #005580;"><span>Loans (Liability)</span><span>0.00</span></div>
+                        <div class="bs-total" style="background: #004066; border-color: #005580; color: #ffff00;"><span>Total</span><span>5,00,000.00</span></div>
+                    </div>
+                    <div class="bs-side" style="background: #003354; border-color: #005580;">
+                        <div class="bs-header" style="background: #002b49; border-color: #005580; color: #88ccff;"><span>Assets</span><span>Amount</span></div>
+                        <div class="bs-row" style="border-color: #005580;"><span>Current Assets (Cash)</span><span style="color: #ffff00;">5,00,000.00</span></div>
+                        <div class="bs-row" style="border-color: #005580;"><span>Fixed Assets</span><span>0.00</span></div>
+                        <div class="bs-total" style="background: #004066; border-color: #005580; color: #ffff00;"><span>Total</span><span>5,00,000.00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profit & Loss Screen -->
+            <div class="tally-screen" id="screen-pl">
+                <div class="flex-between mb-3" style="border-bottom: 1px solid #005580; padding-bottom: 12px;">
+                    <h3 style="color: #ffff00;">Profit & Loss A/c</h3>
+                    <span>For the period ending 16-May-2026</span>
+                </div>
+                <p style="color: #88ccff;">No revenue or expense vouchers posted in current simulation session.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

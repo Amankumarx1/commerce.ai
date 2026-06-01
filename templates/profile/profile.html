@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}User Profile - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 32px;">
+    <div class="profile-avatar" style="width: 120px; height: 120px; font-size: 4rem;">{{ user.name[0] if user else 'U' }}</div>
+    <div class="profile-info">
+        <h1 style="font-size: 2.5rem;">{{ user.name if user else session.get('user_name') }}</h1>
+        <p class="mb-2"><i class="bx bx-envelope"></i> {{ user.email if user else 'user@accounts.com' }}</p>
+        <div>
+            {% if session.get('user_role') == 'admin' %}
+            <span class="badge badge-danger">System Administrator</span>
+            {% elif session.get('user_role') == 'teacher' %}
+            <span class="badge badge-primary">Instructor / Faculty</span>
+            {% else %}
+            <span class="badge badge-success">Active Student</span>
+            {% endif %}
+            <span class="badge badge-info" style="margin-left: 8px;">Member since {{ (user.created_at[:10] if user else '2026-05-16') }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <h3 class="mb-3"><i class="bx bx-user-circle text-gradient"></i> Account Settings & Details</h3>
+        
+        <form id="profile-form">
+            <div class="form-group mb-2">
+                <label class="form-label" for="p-name">Full Name</label>
+                <input type="text" id="p-name" class="form-control" value="{{ user.name if user else session.get('user_name') }}" required>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label" for="p-email">Email Address</label>
+                <input type="email" id="p-email" class="form-control" value="{{ user.email if user else '' }}" readonly>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label" for="p-role">Assigned Role</label>
+                <input type="text" id="p-role" class="form-control" value="{{ session.get('user_role')|capitalize }}" readonly>
+            </div>
+            
+            <div class="form-group mb-4">
+                <label class="form-label" style="font-weight: 700; display: block; margin-bottom: 8px;">
+                    <i class="bx bx-palette text-gradient"></i> App Interface Theme
+                </label>
+                <div class="theme-segmented-control">
+                    <button type="button" class="theme-segment-btn" data-theme-val="light">
+                        <i class="bx bx-sun"></i> Light Theme
+                    </button>
+                    <button type="button" class="theme-segment-btn" data-theme-val="dark">
+                        <i class="bx bx-moon"></i> Dark Theme
+                    </button>
+                    <button type="button" class="theme-segment-btn" data-theme-val="system">
+                        <i class="bx bx-desktop"></i> System Default
+                    </button>
+                </div>
+            </div>
+            
+            <button type="button" class="btn btn-primary" onclick="showToast('Profile updated successfully!', 'success')"><i class="bx bx-save"></i> Save Changes</button>
+        </form>
+    </div>
+ 
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-check-shield text-gradient"></i> Mastery Overview</h3>
+        <div class="stat-card mb-3" style="padding: 20px; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div class="stat-info">
+                <h3 style="font-size: 1rem;">Practice Sets Completed</h3>
+                <h2 style="font-size: 1.8rem;">{{ progress|length }}</h2>
+            </div>
+            <div class="stat-icon" style="width: 48px; height: 48px; font-size: 1.4rem;"><i class="bx bx-trophy"></i></div>
+        </div>
+ 
+        <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Study Buddy</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Want to review your accounting fundamentals? Open the AI Assistant for a personalized refresher quiz!</p>
+        <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+    </div>
+</div>
+{% endblock %}

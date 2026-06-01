@@ -1,0 +1,16 @@
+<!-- Reusable Dialog Modal Component -->
+<div class="modal-backdrop" id="{{ modal_id | default('customModal') }}" style="display: none;">
+    <div class="modal-container glass-card slide-down" style="max-width: {{ modal_width | default('500px') }}; padding: 32px;">
+        <div class="flex-between mb-3">
+            <h3>{{ modal_title | default('Dialog') }}</h3>
+            <button class="btn btn-secondary" onclick="document.getElementById('{{ modal_id | default(\'customModal\') }}').style.display='none'" style="padding: 4px 8px;"><i class="bx bx-x"></i></button>
+        </div>
+        <div class="modal-body mb-4">
+            {{ modal_body | default('Modal content goes here.') }}
+        </div>
+        <div class="modal-footer flex-end gap-2">
+            <button class="btn btn-secondary" onclick="document.getElementById('{{ modal_id | default(\'customModal\') }}').style.display='none'">Cancel</button>
+            <button class="btn btn-primary" onclick="{{ modal_confirm_action | default('alert(\'Confirmed\')') }}">Confirm</button>
+        </div>
+    </div>
+</div>

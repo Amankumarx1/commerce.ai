@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Banking Module & Auto Reconciliation - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-building-house text-gradient"></i> Banking Module & Auto Reconciliation</h1>
+        <p>Simulate NEFT/RTGS transfers, manage cheque clearances, synchronize passbook feeds, and automate Bank Reconciliation Statements (BRS).</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>HDFC Bank Book Balance</h3>
+            <h2>₹12,50,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-book-open"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Passbook / Statement Balance</h3>
+            <h2>₹11,90,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-file"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Unreconciled Difference</h3>
+            <h2>₹60,000 <span style="font-size: 1rem; color: var(--warning);">Pending</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-refresh"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Pending Cheques</h3>
+            <h2>2 <span style="font-size: 1rem; color: var(--danger);">In Transit</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.15);"><i class="bx bx-time"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-transfer text-gradient"></i> Live Bank Reconciliation Engine</h3>
+            <button class="btn btn-primary" onclick="showToast('AI Auto-Reconciliation completed perfectly!', 'success')"><i class="bx bx-check-shield"></i> Run AI Auto-Reconciliation</button>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction Particulars</th>
+                        <th>Type</th>
+                        <th>Amount (₹)</th>
+                        <th>Book Status</th>
+                        <th>Bank Passbook Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15-May-2026</td>
+                        <td style="font-weight: 600;">Cheque #004512 issued to Vendor</td>
+                        <td>Payment</td>
+                        <td>₹45,000</td>
+                        <td><span class="badge badge-success">Credited in Cash Book</span></td>
+                        <td><span class="badge badge-warning">Not presented in Bank</span></td>
+                        <td><button class="btn btn-secondary" onclick="showToast('Reconciled manually!', 'success')" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-check"></i> Reconcile</button></td>
+                    </tr>
+                    <tr>
+                        <td>16-May-2026</td>
+                        <td style="font-weight: 600;">Customer Direct Deposit (NEFT)</td>
+                        <td>Receipt</td>
+                        <td>₹15,000</td>
+                        <td><span class="badge badge-warning">Not entered in Cash Book</span></td>
+                        <td><span class="badge badge-success">Credited in Passbook</span></td>
+                        <td><button class="btn btn-secondary" onclick="showToast('Reconciled manually!', 'success')" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-check"></i> Reconcile</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot BRS Advisor</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--info); border-radius: var(--radius-sm);">
+            <strong style="color: var(--info);">AI Auto-Match Report:</strong><br>
+            Identified 2 discrepancies between Cash Book and Passbook. Cheque #004512 is in transit. Customer NEFT of ₹15,000 requires a direct debit entry to Bank A/c.
+        </div>
+    </div>
+</div>
+{% endblock %}

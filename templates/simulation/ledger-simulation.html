@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Ledger Simulation - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-laptop text-gradient"></i> Dynamic Ledger Simulation</h1>
+        <p>Watch your journal entries automatically post to corresponding T-accounts in real-time.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- Active Journal Entries Feed -->
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> Posted Journal Entries</h3>
+            <a href="{{ url_for('learn_journal') }}" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-plus"></i> New Voucher</a>
+        </div>
+
+        {% if entries %}
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Account Title</th>
+                        <th class="text-right">Debit (₹)</th>
+                        <th class="text-right">Credit (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in entries %}
+                    <tr>
+                        <td>{{ e.entry_date }}</td>
+                        <td style="font-weight: 600;">{{ e.account_title }}</td>
+                        <td class="text-right">{% if e.debit > 0 %}₹{{ e.debit|round(2) }}{% endif %}</td>
+                        <td class="text-right">{% if e.credit > 0 %}₹{{ e.credit|round(2) }}{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">No journal entries posted yet. Go to the <a href="{{ url_for('learn_journal') }}">Journal Module</a> to add some transactions!</p>
+        {% endif %}
+    </div>
+
+    <!-- T-Account Simulation View -->
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-table text-gradient"></i> Simulated T-Accounts</h3>
+        
+        <div class="t-account-container mb-4">
+            <div class="t-account-header">Cash Account</div>
+            <div class="t-side t-side-dr">
+                <div class="t-title"><span>Dr.</span><span>Amount (₹)</span></div>
+                {% set dr_cash = [0] %}
+                {% for e in entries if e.account_title == 'Cash A/c' and e.debit > 0 %}
+                <div class="t-row"><span>To {{ e.description or 'Receipt' }}</span><span>₹{{ e.debit }}</span></div>
+                {% if dr_cash.append(dr_cash.pop() + e.debit) %}{% endif %}
+                {% endfor %}
+                <div class="t-total"><span>Total</span><span>₹{{ dr_cash[0]|round(2) }}</span></div>
+            </div>
+            <div class="t-side">
+                <div class="t-title"><span>Cr.</span><span>Amount (₹)</span></div>
+                {% set cr_cash = [0] %}
+                {% for e in entries if e.account_title == 'Cash A/c' and e.credit > 0 %}
+                <div class="t-row"><span>By {{ e.description or 'Payment' }}</span><span>₹{{ e.credit }}</span></div>
+                {% if cr_cash.append(cr_cash.pop() + e.credit) %}{% endif %}
+                {% endfor %}
+                <div class="t-total"><span>Total</span><span>₹{{ cr_cash[0]|round(2) }}</span></div>
+            </div>
+        </div>
+
+        <div class="t-account-container mb-3">
+            <div class="t-account-header">Capital Account</div>
+            <div class="t-side t-side-dr">
+                <div class="t-title"><span>Dr.</span><span>Amount (₹)</span></div>
+                {% set dr_cap = [0] %}
+                {% for e in entries if e.account_title == 'Capital A/c' and e.debit > 0 %}
+                <div class="t-row"><span>To {{ e.description or 'Drawing' }}</span><span>₹{{ e.debit }}</span></div>
+                {% if dr_cap.append(dr_cap.pop() + e.debit) %}{% endif %}
+                {% endfor %}
+                <div class="t-total"><span>Total</span><span>₹{{ dr_cap[0]|round(2) }}</span></div>
+            </div>
+            <div class="t-side">
+                <div class="t-title"><span>Cr.</span><span>Amount (₹)</span></div>
+                {% set cr_cap = [0] %}
+                {% for e in entries if e.account_title == 'Capital A/c' and e.credit > 0 %}
+                <div class="t-row"><span>By Cash A/c</span><span>₹{{ e.credit }}</span></div>
+                {% if cr_cap.append(cr_cap.pop() + e.credit) %}{% endif %}
+                {% endfor %}
+                <div class="t-total"><span>Total</span><span>₹{{ cr_cap[0]|round(2) }}</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

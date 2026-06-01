@@ -1,0 +1,346 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Accounts.AI{% endblock %}
+
+{% block content %}
+<style>
+:root {
+    --dash-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --card-border: rgba(226, 232, 240, 0.8);
+    --card-shadow: 0 4px 15px rgba(148, 163, 184, 0.04);
+    --text-main: #1e293b;
+    --text-sub: #64748b;
+    --stat-val: #0f172a;
+}
+
+[data-theme="dark"] {
+    --dash-bg: #0b0f19;
+    --card-bg: rgba(20, 27, 45, 0.6);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --stat-val: #ffffff;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.float-element {
+    animation: float 4s ease-in-out infinite;
+}
+
+.dashboard-banner-illustration {
+    max-height: 120px;
+    flex-shrink: 0;
+}
+
+/* Welcome Card Custom */
+.welcome-card-custom {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    padding: 24px 32px !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-right: 24px;
+}
+
+.welcome-avatar-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-status-dot {
+    width: 16px;
+    height: 16px;
+    background-color: #10b981;
+    border: 3px solid var(--card-bg);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-text-info h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main) !important;
+    margin-bottom: 6px;
+}
+
+.welcome-text-info p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-sub) !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Stat Cards Custom */
+.stat-card-custom {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stat-card-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(148, 163, 184, 0.08);
+}
+
+.stat-xp { border-left: 5px solid #ef4444 !important; }
+.stat-acc { border-left: 5px solid #3b82f6 !important; }
+.stat-time { border-left: 5px solid #10b981 !important; }
+
+.stat-info-custom h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-sub) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.stat-info-custom h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--stat-val) !important;
+    margin-bottom: 8px;
+}
+
+.stat-trend {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #10b981 !important;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.stat-icon-custom {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.icon-xp { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.icon-acc { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.icon-time { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+</style>
+
+<div class="welcome-card-custom slide-down">
+    <div class="flex-center">
+        <div class="welcome-avatar-wrapper">
+            <div class="welcome-avatar-circle">{{ session.get('user_name', 'A')[0] }}</div>
+            <div class="welcome-status-dot"></div>
+        </div>
+        <div class="welcome-text-info">
+            <h1><span id="dynamic-greeting">Welcome</span>, {{ session.get('user_name', 'System Admin') }}! ⚙️</h1>
+            <p><i class="bx bx-shield-quarter" style="margin-right: 6px; font-size: 1.05rem; color: #ef4444;"></i> System Administrator Portal • Master Controller</p>
+        </div>
+    </div>
+    <div class="hide-on-mobile">
+        <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="dashboard-banner-illustration">
+            <!-- Background sparkles -->
+            <path d="M220 20 L223 25 L228 26 L223 27 L220 32 L217 27 Z" fill="#ef4444" opacity="0.6"/>
+            
+            <!-- Server rack SVG -->
+            <rect x="15" y="15" width="55" height="45" rx="6" fill="#f8fafc" stroke="#f43f5e" stroke-width="2"/>
+            <line x1="22" y1="26" x2="63" y2="26" stroke="#f43f5e" stroke-width="2" stroke-dasharray="2 3"/>
+            <line x1="22" y1="36" x2="63" y2="36" stroke="#f43f5e" stroke-width="2" stroke-dasharray="2 3"/>
+            <line x1="22" y1="46" x2="63" y2="46" stroke="#f43f5e" stroke-width="2" stroke-dasharray="2 3"/>
+            <circle cx="28" cy="26" r="2" fill="#ef4444"/>
+            <circle cx="28" cy="36" r="2" fill="#ef4444"/>
+            <circle cx="28" cy="46" r="2" fill="#ef4444"/>
+            
+            <!-- Desk / Base -->
+            <path d="M110 105 L200 105" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            
+            <!-- System Admin Mainframe Controller Character -->
+            <!-- Body -->
+            <path d="M125 105 C125 80 140 70 155 70 C170 70 185 80 185 105 Z" fill="#dc2626"/>
+            
+            <!-- Head with admin headset -->
+            <circle cx="155" cy="55" r="13" fill="#fed7aa"/>
+            <path d="M142 55 A13 13 0 0 1 168 55" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+            <circle cx="142" cy="55" r="3.5" fill="#1e293b"/>
+            <circle cx="168" cy="55" r="3.5" fill="#1e293b"/>
+            
+            <!-- Hair -->
+            <path d="M142 53 C142 40 168 40 168 53 Z" fill="#1e293b"/>
+            
+            <!-- Smile -->
+            <path d="M153 62 Q155 64 157 62" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="dashboard-grid mb-4" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;">
+    <div class="stat-card-custom stat-xp slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info-custom">
+            <h3>Total Users</h3>
+            <h2>{{ users_count }}</h2>
+            <span class="stat-trend" style="color: #ef4444 !important;"><i class="bx bx-check-double"></i> Verified Directory</span>
+        </div>
+        <div class="stat-icon-custom icon-xp"><i class="bx bx-user-circle"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-acc slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info-custom">
+            <h3>Total Classes</h3>
+            <h2>{{ classes_count }}</h2>
+            <span class="stat-trend" style="color: #3b82f6 !important;"><i class="bx bx-check-double"></i> Active Batches</span>
+        </div>
+        <div class="stat-icon-custom icon-acc"><i class="bx bx-buildings"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-time slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info-custom">
+            <h3>Total Assignments</h3>
+            <h2>{{ assignments_count }}</h2>
+            <span class="stat-trend" style="color: #10b981 !important;"><i class="bx bx-check-double"></i> Submissions Active</span>
+        </div>
+        <div class="stat-icon-custom icon-time"><i class="bx bx-task"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-acc slide-up" style="animation-delay: 0.4s; border-left: 5px solid #fb923c !important;">
+        <div class="stat-info-custom">
+            <h3>Institutional XP</h3>
+            <h2>{{ "{:,}".format(total_system_xp) }} XP</h2>
+            <span class="stat-trend" style="color: #fb923c !important;"><i class="bx bx-bolt"></i> Learning distributed</span>
+        </div>
+        <div class="stat-icon-custom" style="background: rgba(251, 146, 60, 0.1); color: #fb923c;"><i class="bx bxs-hot"></i></div>
+    </div>
+</div>
+
+<!-- Main Dashboard Grid -->
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-group text-gradient"></i> User Directory</h3>
+            <a href="{{ url_for('admin_panel_page') }}" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85><i class="bx bx-cog"></i> Advanced Panel</a>
+        </div>
+
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Registered Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users[:10] %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% if u.role == 'admin' %}
+                            <span class="badge badge-danger">Admin</span>
+                            {% elif u.role == 'teacher' %}
+                            <span class="badge badge-primary">Teacher</span>
+                            {% else %}
+                            <span class="badge badge-success">Student</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ u.created_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Actions & System Health -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <div class="glass-card slide-up" style="animation-delay: 0.5s;">
+            <h3 class="mb-2"><i class="bx bx-shield text-gradient"></i> Admin Actions</h3>
+            <div class="quick-actions">
+                <div class="action-card" data-href="{{ url_for('admin_panel_page') }}">
+                    <i class="bx bx-shield-quarter"></i>
+                    <span>Manage Users</span>
+                </div>
+                <div class="action-card" data-href="{{ url_for('admin_panel_page') }}">
+                    <i class="bx bx-book-bookmark"></i>
+                    <span>All Classes</span>
+                </div>
+                <div class="action-card" data-href="{{ url_for('admin_panel_page') }}">
+                    <i class="bx bx-task"></i>
+                    <span>Assignments</span>
+                </div>
+                <div class="action-card" data-href="{{ url_for('ai_assistant_page') }}">
+                    <i class="bx bx-bot"></i>
+                    <span>AI Console</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.6s;">
+            <h3 class="mb-2"><i class="bx bx-server text-gradient"></i> System Health</h3>
+            <div class="activity-feed">
+                <div class="activity-item">
+                    <div class="activity-left">
+                        <div class="activity-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-check-circle"></i></div>
+                        <div class="activity-details">
+                            <h4>Database Status</h4>
+                            <p>SQLite Engine • Connected & Synchronized</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-left">
+                        <div class="activity-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-bot"></i></div>
+                        <div class="activity-details">
+                            <h4>AI Subsystem</h4>
+                            <p>Gemini 1.5 Flash / Fallback Tutor Active</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

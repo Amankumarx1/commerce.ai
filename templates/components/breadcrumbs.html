@@ -1,0 +1,14 @@
+<!-- Reusable Breadcrumbs Navigation Component -->
+<nav class="breadcrumbs mb-3 slide-down" style="font-size: 0.85rem;">
+    <ol class="flex-center gap-2" style="list-style: none; padding: 0; margin: 0;">
+        <li><a href="/" style="color: var(--text-secondary); text-decoration: none;"><i class="bx bx-home"></i> Home</a></li>
+        {% if crumb1 %}
+        <li><i class="bx bx-chevron-right" style="color: var(--text-muted);"></i></li>
+        <li><a href="{{ crumb1_url | default('#') }}" style="color: var(--text-secondary); text-decoration: none;">{{ crumb1 }}</a></li>
+        {% endif %}
+        {% if crumb2 %}
+        <li><i class="bx bx-chevron-right" style="color: var(--text-muted);"></i></li>
+        <li style="color: var(--accent-primary); font-weight: 600;">{{ crumb2 }}</li>
+        {% endif %}
+    </ol>
+</nav>

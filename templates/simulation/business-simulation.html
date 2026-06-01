@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Business Simulation - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-store-alt text-gradient"></i> Real-Time Business Simulator</h1>
+        <p>Run a virtual trading enterprise. Execute executive decisions, watch live activity timelines, and observe instant journal, ledger, and profit impact without page reloads.</p>
+    </div>
+</div>
+
+<!-- Top KPI Bar -->
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Cash Balance</h3>
+            <h2 id="kpi-cash">₹5,00,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-rupee"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Inventory Valuation</h3>
+            <h2 id="kpi-inventory">₹1,00,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-package"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>GST Liability</h3>
+            <h2 id="kpi-gst">₹0</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-receipt"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Net Profit / (Loss)</h3>
+            <h2 id="kpi-profit">₹0</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: var(--accent-glow);"><i class="bx bx-line-chart"></i></div>
+    </div>
+</div>
+
+<!-- 3-Column Simulation Layout -->
+<div class="dashboard-grid" style="grid-template-columns: 1fr 1.5fr 1.5fr !important; gap: 24px;">
+    <!-- Column 1: Left Action Panel -->
+    <div class="glass-card slide-up" style="animation-delay: 0.2s; display: flex; flex-direction: column; gap: 12px;">
+        <h3 class="mb-2"><i class="bx bx-cog text-gradient"></i> Actions</h3>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="buy_inventory" data-amount="50000">
+            <span>Buy Inventory (₹50k)</span> <i class="bx bx-cart-add text-info"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="sell_goods" data-amount="80000">
+            <span>Sell Goods (₹80k Rev)</span> <i class="bx bx-cart-download text-success"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="pay_salary" data-amount="20000">
+            <span>Pay Salary (₹20k)</span> <i class="bx bx-user-check text-warning"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="purchase_asset" data-amount="150000">
+            <span>Purchase Asset (₹1.5L)</span> <i class="bx bx-building text-info"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="deposit_cash" data-amount="100000">
+            <span>Deposit Cash (₹1L)</span> <i class="bx bx-wallet-alt text-success"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="take_loan" data-amount="200000">
+            <span>Take Bank Loan (₹2L)</span> <i class="bx bx-building-house text-danger"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="pay_gst" data-amount="18000">
+            <span>Pay GST (₹18k)</span> <i class="bx bx-calculator text-warning"></i>
+        </button>
+        <button class="btn btn-secondary flex-between sim-btn" data-action="receive_payment" data-amount="40000">
+            <span>Receive Payment (₹40k)</span> <i class="bx bx-rupee text-success"></i>
+        </button>
+    </div>
+
+    <!-- Column 2: Center Timeline Panel -->
+    <div class="glass-card slide-up" style="animation-delay: 0.3s; display: flex; flex-direction: column;">
+        <h3 class="mb-3"><i class="bx bx-time-five text-gradient"></i> Live Business Timeline</h3>
+        <div id="sim-timeline" style="flex: 1; background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+            <div class="timeline-item p-3" style="background: var(--bg-primary); border-left: 4px solid var(--success); border-radius: var(--radius-sm);">
+                <p style="font-size: 0.95rem; font-weight: 600; margin-bottom: 4px;">Started Virtual Enterprise</p>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Initial Capital: ₹5,00,000 Cash • ₹1,00,000 Inventory</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Column 3: Right Accounting Impact Panel -->
+    <div class="glass-card slide-up" style="animation-delay: 0.4s; display: flex; flex-direction: column;">
+        <h3 class="mb-3"><i class="bx bx-analyse text-gradient"></i> Live Accounting Impact</h3>
+        <div id="sim-impact" style="flex: 1; background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;">
+            <div class="impact-card p-3" style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <h4 style="font-size: 0.9rem; color: var(--accent-primary); margin-bottom: 8px;"><i class="bx bx-book-open"></i> Journal Entry</h4>
+                <div id="impact-journal" style="font-family: var(--font-body); font-size: 0.85rem; color: var(--text-secondary);">
+                    Cash A/c Dr. ₹5,00,000<br>To Capital A/c ₹5,00,000
+                </div>
+            </div>
+            <div class="impact-card p-3" style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <h4 style="font-size: 0.9rem; color: var(--info); margin-bottom: 8px;"><i class="bx bx-table"></i> Ledger Posting</h4>
+                <div id="impact-ledger" style="font-family: var(--font-body); font-size: 0.85rem; color: var(--text-secondary);">
+                    Cash A/c Balance: ₹5,00,000 (Dr)
+                </div>
+            </div>
+            <div class="impact-card p-3" style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <h4 style="font-size: 0.9rem; color: var(--warning); margin-bottom: 8px;"><i class="bx bx-select-multiple"></i> Trial Balance Change</h4>
+                <div id="impact-tb" style="font-family: var(--font-body); font-size: 0.85rem; color: var(--text-secondary);">
+                    Total Debits: ₹5,00,000 • Total Credits: ₹5,00,000 <span class="badge badge-success" style="font-size: 0.65rem;">Tallied</span>
+                </div>
+            </div>
+            <div class="impact-card p-3" style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <h4 style="font-size: 0.9rem; color: var(--success); margin-bottom: 8px;"><i class="bx bx-line-chart"></i> Profit / Loss Effect</h4>
+                <div id="impact-pl" style="font-family: var(--font-body); font-size: 0.85rem; color: var(--text-secondary);">
+                    No immediate P&L impact (Capital Investment).
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/business-simulation.js') }}"></script>
+{% endblock %}

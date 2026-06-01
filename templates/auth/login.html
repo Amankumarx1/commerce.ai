@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="auth-container flex-center mt-4 pt-2" style="min-height: 80vh;">
+    <div class="auth-split-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; width: 100%; align-items: center;">
+        
+        <!-- Left Side: Branding & Info Banner -->
+        <div class="auth-banner glass-card slide-right" style="padding: 48px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%); border-left: 4px solid var(--accent-primary);">
+            <div class="badge badge-primary mb-2" style="align-self: flex-start;"><i class="bx bx-check-shield"></i> Secure Access</div>
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2;">
+                Welcome to <span class="text-gradient">Accounts.AI</span> Portal
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; margin-bottom: 32px;">
+                Access your personalized accounting dashboard, pick up where you left off in your journal practice sets, and interact with your AI tutor to solve complex financial queries.
+            </p>
+            <div class="feature-bullets" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="flex-center gap-1" style="justify-content: flex-start;"><i class="bx bx-check-circle text-gradient" style="font-size: 1.4rem;"></i> <span style="font-size: 0.95rem; color: var(--text-primary);">Real-time Journal & Ledger validation</span></div>
+                <div class="flex-center gap-1" style="justify-content: flex-start;"><i class="bx bx-check-circle text-gradient" style="font-size: 1.4rem;"></i> <span style="font-size: 0.95rem; color: var(--text-primary);">Interactive Final Accounts builder</span></div>
+                <div class="flex-center gap-1" style="justify-content: flex-start;"><i class="bx bx-check-circle text-gradient" style="font-size: 1.4rem;"></i> <span style="font-size: 0.95rem; color: var(--text-primary);">24/7 AI-powered pedagogical guidance</span></div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form Card -->
+        <div class="auth-form-card glass-card slide-left" style="padding: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+            <div class="text-center mb-3">
+                <i class="bx bxs-user-detail text-gradient mb-1" style="font-size: 3.5rem;"></i>
+                <h2 class="mb-1">Student / Teacher Login</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Enter your credentials to access your account.</p>
+            </div>
+
+            <!-- Test Credentials Quick Select -->
+            <div class="test-creds-box mb-3 p-3" style="background: var(--bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div class="flex-between mb-2">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;"><i class="bx bx-test-tube text-gradient"></i> Quick Test Credentials</span>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Click to auto-fill</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.85rem; flex: 1;" onclick="fillCreds('student@accounts.com', 'student123')">🎓 Student</button>
+                    <button type="button" class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.85rem; flex: 1;" onclick="fillCreds('teacher@accounts.com', 'teacher123')">👨‍🏫 Teacher</button>
+                    <button type="button" class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.85rem; flex: 1;" onclick="fillCreds('parent@accounts.com', 'parent123')">👪 Parent</button>
+                    <button type="button" class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.85rem; flex: 1;" onclick="fillCreds('admin@accounts.com', 'admin123')">🛡️ Admin</button>
+                </div>
+            </div>
+
+            <form action="{{ url_for('auth_login') }}" method="POST">
+                <div class="form-group mb-3">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="student@accounts.com" required autofocus>
+                </div>
+
+                <div class="form-group mb-3">
+                    <div class="flex-between">
+                        <label class="form-label" for="password">Password</label>
+                        <a href="{{ url_for('auth_forgot_password') }}" style="font-size: 0.85rem;">Forgot password?</a>
+                    </div>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-log-in-circle"></i> Log In</button>
+            </form>
+
+            <div class="text-center mt-3 pt-2" style="border-top: 1px solid var(--border-color);">
+                <p style="font-size: 0.95rem; color: var(--text-secondary);">Don't have an account? <a href="{{ url_for('auth_register') }}" style="font-weight: 600;">Register here</a></p>
+            </div>
+        </div>
+
+<script>
+function fillCreds(email, password) {
+    const emailInp = document.getElementById('email');
+    const pwInp = document.getElementById('password');
+    if (emailInp && pwInp) {
+        emailInp.value = email;
+        pwInp.value = password;
+        if (typeof showToast === 'function') {
+            showToast(`Auto-filled credentials for ${email}`, 'info');
+        }
+    }
+}
+</script>
+
+    </div>
+</div>
+
+<!-- Responsive styling for split grid -->
+<style>
+    @media (max-width: 900px) {
+        .auth-split-grid {
+            grid-template-columns: 1fr !important;
+            gap: 24px !important;
+        }
+        .auth-banner {
+            display: none !important;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Payroll System & Salary Journalization - Accounts.AI ERP{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-user-check text-gradient"></i> Payroll System & Salary Journalization</h1>
+        <p>Automate employee salary generation, PF/ESI statutory calculations, instant salary slip generation, and auto-journal posting.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Active Employees</h3>
+            <h2>42 <span style="font-size: 1rem; color: var(--success);">Full-Time</span></h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-group"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Monthly Payroll Disbursal</h3>
+            <h2>₹14,80,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-rupee"></i></div>
+    </div>
+    <div class="stat-icon stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>PF / ESI Statutory Liability</h3>
+            <h2>₹1,85,000</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-shield"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.4s;">
+        <div class="stat-info">
+            <h3>Next Pay Day</h3>
+            <h2>31-May-2026</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--accent-primary); background: var(--accent-glow);"><i class="bx bx-calendar"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-list-ul text-gradient"></i> Employee Salary Roll & Deductions</h3>
+            <button class="btn btn-primary" onclick="showToast('Payroll Journal Voucher JV-2026-PAY posted successfully!', 'success')"><i class="bx bx-check-double"></i> Disburse & Journalize</button>
+        </div>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Emp ID</th>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Basic Salary</th>
+                        <th>HRA & Allow.</th>
+                        <th>PF (12%)</th>
+                        <th>TDS</th>
+                        <th>Net Payable</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>EMP-001</td>
+                        <td style="font-weight: 600;">Rajesh Sharma</td>
+                        <td>Engineering</td>
+                        <td>₹80,000</td>
+                        <td>₹40,000</td>
+                        <td>₹9,600</td>
+                        <td>₹10,400</td>
+                        <td style="color: var(--success); font-weight: 600;">₹1,00,000</td>
+                        <td><button class="btn btn-secondary" onclick="window.print()" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-printer"></i> Slip</button></td>
+                    </tr>
+                    <tr>
+                        <td>EMP-002</td>
+                        <td style="font-weight: 600;">Priya Natarajan</td>
+                        <td>Design</td>
+                        <td>₹60,000</td>
+                        <td>₹30,000</td>
+                        <td>₹7,200</td>
+                        <td>₹6,800</td>
+                        <td style="color: var(--success); font-weight: 600;">₹76,000</td>
+                        <td><button class="btn btn-secondary" onclick="window.print()" style="padding: 4px 8px; font-size: 0.75rem;"><i class="bx bx-printer"></i> Slip</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+        <h3 class="mb-3"><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot Payroll Audit</h3>
+        <div class="p-3 mb-3" style="background: var(--bg-secondary); border-left: 4px solid var(--success); border-radius: var(--radius-sm);">
+            <strong style="color: var(--success);">Audit Clean:</strong><br>
+            All PF, ESI, and TDS deductions comply with FY 2025-26 statutory income tax slabs. No discrepancies detected in employee attendance logs.
+        </div>
+    </div>
+</div>
+{% endblock %}

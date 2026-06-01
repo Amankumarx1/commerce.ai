@@ -1,0 +1,326 @@
+/* ==========================================
+   ACCOUNTS.AI MASTER MOBILE-FIRST DESIGN SYSTEM
+   ========================================== */
+
+/* 1. Global Touch Reset & Accessibility */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden !important;
+}
+
+/* Base Page Padding - Mobile First (0px -> 767px) */
+main {
+    padding-top: 80px !important;
+    padding-bottom: 140px !important; /* Room for sticky bottom bar */
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+    min-height: calc(100vh - 64px);
+    width: 100% !important;
+}
+
+/* 2. Global Typography System (Hanken Grotesk Scales) */
+h1, .text-xl-custom {
+    font-size: 1.25rem !important; /* 20px - Page Hero */
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.02em !important;
+}
+
+h2, .section-title-custom {
+    font-size: 0.85rem !important; /* 13.6px - Section Titles */
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: var(--text-muted) !important;
+    line-height: 1.6 !important;
+}
+
+h3, .card-heading-custom {
+    font-size: 0.875rem !important; /* 14px - Card Headings */
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+}
+
+p, span, td, .body-text-custom {
+    font-size: 0.8rem !important; /* 12.8px - Body Text */
+    line-height: 1.625 !important; /* leading-relaxed */
+}
+
+.muted-text-custom {
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    line-height: 1.5 !important;
+}
+
+.analytics-label-custom {
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-weight: 800 !important;
+}
+
+.amount-mono-custom {
+    font-family: monospace, monospace !important;
+    font-weight: 700 !important;
+}
+
+/* 3. Global Card Standardization */
+.glass-card {
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    padding: 16px !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    box-sizing: border-box !important;
+}
+
+[data-theme="dark"] .glass-card {
+    background: rgba(22, 30, 49, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Subtle Neon Accents */
+.glass-card-accent-blue { border-left: 4px solid #3b82f6 !important; }
+.glass-card-accent-green { border-left: 4px solid #10b981 !important; }
+.glass-card-accent-purple { border-left: 4px solid #a855f7 !important; }
+.glass-card-accent-yellow { border-left: 4px solid #f59e0b !important; }
+
+/* 4. Touch Interactive Elements */
+.btn, .mobile-item-card, .allocated-item, .sidebar-link, .tally-menu-item {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, border-color 0.2s !important;
+    cursor: pointer;
+}
+.btn:active, .mobile-item-card:active, .allocated-item:active, .sidebar-link:active {
+    transform: scale(0.95) !important;
+}
+.touch-target-large {
+    min-height: 48px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 5. Responsive Forms & iOS Zoom Prevention */
+input, select, textarea, .form-control {
+    min-height: 48px !important;
+    font-size: 16px !important; /* iOS zoom prevention */
+    padding: 10px 16px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+}
+
+/* Disable accidental text selection on active elements */
+.no-select {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+/* 6. Sticky Mobile Interaction Panel */
+.sticky-interaction-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    background: rgba(15, 23, 42, 0.96) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 16px 20px 24px 20px !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.35) !important;
+    color: #fff !important;
+}
+[data-theme="light"] .sticky-interaction-panel {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.08) !important;
+    color: #111827 !important;
+}
+
+/* 7. Accounting Table Modernization */
+.table-responsive-wrapper {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+.sticky-table-header th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10;
+    background: var(--bg-secondary) !important;
+}
+
+/* Card-Based accounting lists (Mobile stack, hidden on Desktop) */
+.mobile-accounting-card {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+[data-theme="dark"] .mobile-accounting-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+}
+
+/* Mobile Breakpoint Rules (0px -> 767px) */
+@media (max-width: 767px) {
+    /* Accounting Grid & T-Accounts Collapse */
+    .balance-sheet {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+    .t-account-container {
+        grid-template-columns: 1fr !important;
+    }
+    .t-account-header {
+        grid-column: span 1 !important;
+    }
+    .t-side-dr {
+        border-right: none !important;
+        border-bottom: 2px dashed var(--border-color) !important;
+    }
+    
+    /* Auto Scroll for Large Tables */
+    .table-responsive, table:not(.no-responsive) {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    /* Standard Card-Based Accounting Forms (e.g. Journal on mobile) */
+    .journal-table tr {
+        display: flex !important;
+        flex-direction: column !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 12px !important;
+        margin-bottom: 12px !important;
+        padding: 12px !important;
+    }
+    [data-theme="light"] .journal-table tr {
+        background: rgba(0, 0, 0, 0.02) !important;
+    }
+    .journal-table td {
+        width: 100% !important;
+        display: block !important;
+        text-align: left !important;
+        padding: 6px 0 !important;
+        border: none !important;
+    }
+    .journal-table th {
+        display: none !important; /* Hide column headers in mobile stack */
+    }
+    .indent-credit {
+        padding-left: 16px !important;
+    }
+    
+    /* Profile Header & Info Stack */
+    .profile-header {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 20px !important;
+        gap: 16px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .profile-avatar {
+        width: 72px !important;
+        height: 72px !important;
+        font-size: 2.2rem !important;
+        margin: 0 auto !important;
+    }
+    .profile-info h1 {
+        font-size: 1.3rem !important;
+    }
+    .profile-info p {
+        font-size: 0.85rem !important;
+    }
+    
+    /* General Grid and Container Failsafes */
+    .dashboard-grid, .dashboard-grid-large, .category-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+    
+    /* Sticky bottom sheets spacing cushion */
+    .main-content {
+        padding-bottom: 160px !important;
+    }
+}
+
+/* 8. Breakpoint Rules: TABLET (768px -> 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    main {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+        padding-top: 88px !important;
+    }
+    
+    h1, .text-xl-custom {
+        font-size: 1.4rem !important;
+    }
+    
+    .category-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* 9. Breakpoint Rules: DESKTOP (1024px+) */
+@media (min-width: 1024px) {
+    main {
+        padding-top: 90px !important;
+        padding-left: 32px !important;
+        padding-right: 32px !important;
+        max-width: 1400px !important;
+        margin: 0 auto !important;
+        padding-bottom: 40px !important; /* No bottom panel spacing needed on PC */
+    }
+    
+    /* Layout positioning offsets due to sidebar on PC */
+    .main-content {
+        margin-left: calc(var(--sidebar-width) + 32px) !important;
+        width: calc(100% - var(--sidebar-width) - 48px) !important;
+    }
+    
+    h1, .text-xl-custom {
+        font-size: 1.6rem !important;
+    }
+    
+    p, span, td, .body-text-custom {
+        font-size: 0.9rem !important;
+    }
+    
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+    
+    .sticky-interaction-panel {
+        position: relative !important;
+        border-radius: 20px !important;
+        margin-top: 24px !important;
+        padding: 24px !important;
+        box-shadow: var(--shadow-glass) !important;
+        border: 1px solid var(--border-color) !important;
+    }
+}

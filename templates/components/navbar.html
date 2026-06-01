@@ -1,0 +1,274 @@
+<!-- Glassmorphism Navbar Component -->
+<nav class="glass-navbar flex-between fixed-top-header">
+    <div class="navbar-left flex-center gap-2">
+        {% if session.get('user_id') %}
+        <button id="sidebar-toggle" class="btn btn-icon-glass" aria-label="Toggle Sidebar">
+            <i class="bx bx-menu"></i>
+        </button>
+        {% endif %}
+        {% if session.get('user_id') %}
+            {% set brand_url = url_for('dashboard_' + session.get('user_role', 'student')) %}
+        {% else %}
+            {% set brand_url = url_for('landing_index') %}
+        {% endif %}
+        <a href="{{ brand_url }}" class="navbar-brand flex-center gap-1">
+            <i class="bx bxs-book-bookmark text-gradient"></i>
+            <span class="navbar-logo-text">ACCOUNTS<span class="text-gradient">.AI</span></span>
+        </a>
+        
+        {% if session.get('user_id') %}
+        <!-- Navbar Search - Desktop Only -->
+        <div class="navbar-search hide-on-mobile">
+            <i class="bx bx-search"></i>
+            <input type="text" placeholder="Search accounts, ledgers, quizzes..." aria-label="Search">
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="navbar-right flex-center gap-2 gap-md-3">
+        {% if session.get('user_id') %}
+        <!-- ERP Financial Year & Company Selectors - Desktop Only -->
+        <div class="navbar-erp-selectors hide-on-mobile flex-center gap-2">
+            <select class="form-select selector-glass" aria-label="FY Selector">
+                <option value="FY2025-26" selected>FY 2025-26</option>
+                <option value="FY2026-27">FY 2026-27</option>
+            </select>
+            <select class="form-select selector-glass" aria-label="Company Selector" onchange="handleCompanySwitch(this.value)">
+                <option value="1" {% if active_company and active_company.id == 1 %}selected{% endif %}>Accounts.AI Global</option>
+                <option value="2" {% if active_company and active_company.id == 2 %}selected{% endif %}>Fintech Edu Labs</option>
+            </select>
+            <button class="btn btn-icon-glass" onclick="window.print()" title="Print Statement / Export PDF">
+                <i class="bx bx-printer"></i>
+            </button>
+        </div>
+        {% endif %}
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="btn btn-icon-glass" title="Toggle Theme">
+            <i class="bx bx-sun"></i>
+        </button>
+        
+        {% if session.get('user_id') %}
+        <!-- Quick AI Assistant Action -->
+        <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-icon-glass btn-ai-bot" title="AI Tutor Guidance">
+            <i class="bx bx-bot"></i>
+        </a>
+        
+        <!-- Notifications Bell -->
+        <div class="dropdown">
+            <button class="btn btn-icon-glass dropdown-toggle" style="position: relative;" aria-label="Notifications" data-bs-toggle="dropdown">
+                <i class="bx bx-bell"></i>
+                <span class="notification-indicator-dot"></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end glass-dropdown animate-fade-in" style="min-width: 320px;">
+                <div class="dropdown-header flex-between">
+                    <span>Notifications</span>
+                    <a href="#" class="text-xs">Mark all read</a>
+                </div>
+                <a href="{{ url_for('practice_journal') }}" class="dropdown-item flex-center gap-2">
+                    <div class="avatar-icon-small bg-blue-tint"><i class="bx bx-edit"></i></div>
+                    <div>
+                        <p class="notification-heading">New Practice Set Available</p>
+                        <p class="notification-desc">Journalizing Practice Set 1 is due soon.</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('reports_page') }}" class="dropdown-item flex-center gap-2">
+                    <div class="avatar-icon-small bg-green-tint"><i class="bx bx-trophy"></i></div>
+                    <div>
+                        <p class="notification-heading">Achievement Unlocked!</p>
+                        <p class="notification-desc">You scored 90% in Ledger Balancing.</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('ai_assistant_page') }}" class="dropdown-item flex-center gap-2">
+                    <div class="avatar-icon-small bg-cyan-tint"><i class="bx bx-bot"></i></div>
+                    <div>
+                        <p class="notification-heading">AI Tutor Tip</p>
+                        <p class="notification-desc">Ask me how to resolve Trial Balance mismatches!</p>
+                    </div>
+                </a>
+                <div class="dropdown-divider"></div>
+                <div class="text-center py-1">
+                    <a href="{{ url_for('reports_page') }}" class="text-xs font-semibold">View all notifications</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Dropdown & Profile Avatar -->
+        <div class="dropdown">
+            <button class="btn dropdown-toggle p-0 flex-center" data-bs-toggle="dropdown" aria-label="User profile">
+                <div class="profile-avatar-circle">
+                    {{ session.get('user_name', 'U')[0] }}
+                </div>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end glass-dropdown animate-fade-in" style="min-width: 220px;">
+                <div class="dropdown-header">Logged in as <span class="text-gradient font-bold text-capitalize">{{ session.get('user_role', 'student') }}</span></div>
+                <a href="{{ url_for('profile_page') }}" class="dropdown-item"><i class="bx bx-user-circle"></i> My Profile</a>
+                <a href="{{ url_for('reports_page') }}" class="dropdown-item"><i class="bx bx-bar-chart-alt-2"></i> Academic Reports</a>
+                <a href="{{ url_for('ai_assistant_page') }}" class="dropdown-item"><i class="bx bx-bot"></i> AI Assistant</a>
+                <div class="dropdown-divider"></div>
+                <a href="{{ url_for('auth_logout') }}" class="dropdown-item text-danger"><i class="bx bx-log-out"></i> Logout</a>
+            </div>
+        </div>
+        {% else %}
+        <a href="{{ url_for('auth_login') }}" class="btn btn-secondary py-1 px-3 text-xs">Login</a>
+        <a href="{{ url_for('auth_register') }}" class="btn btn-primary py-1 px-3 text-xs">Get Started</a>
+        {% endif %}
+    </div>
+</nav>
+
+<style>
+/* Navbar High Fidelity Mockup CSS rules */
+.fixed-top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 1050;
+    background: rgba(18, 24, 41, 0.72) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 0 16px !important;
+    box-sizing: border-box;
+}
+
+[data-theme="light"] .fixed-top-header {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn-icon-glass {
+    width: 40px;
+    height: 40px;
+    border-radius: 50% !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+    padding: 0 !important;
+    cursor: pointer;
+}
+
+[data-theme="light"] .btn-icon-glass {
+    background: rgba(0, 0, 0, 0.04) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    color: #111827 !important;
+}
+
+.btn-icon-glass i {
+    font-size: 1.25rem !important;
+}
+
+.btn-ai-bot {
+    background: rgba(99, 102, 241, 0.15) !important;
+    border: 1px solid rgba(99, 102, 241, 0.3) !important;
+    color: #818cf8 !important;
+}
+
+.profile-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 0.95rem;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+}
+
+.notification-indicator-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: #ef4444;
+    border-radius: 50%;
+    border: 1.5px solid #121829;
+}
+
+[data-theme="light"] .notification-indicator-dot {
+    border-color: #ffffff;
+}
+
+.navbar-logo-text {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    color: #fff;
+}
+
+[data-theme="light"] .navbar-logo-text {
+    color: #111827;
+}
+
+.navbar-brand i {
+    font-size: 1.6rem;
+}
+
+/* Responsive Visibility Utilities */
+@media (max-width: 991px) {
+    .hide-on-mobile {
+        display: none !important;
+    }
+}
+
+.selector-glass {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    font-size: 0.85rem !important;
+    padding: 6px 16px !important;
+    width: 140px;
+    min-height: auto !important;
+}
+
+[data-theme="light"] .selector-glass {
+    background: rgba(0, 0, 0, 0.04) !important;
+    color: #111827 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.avatar-icon-small {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.bg-blue-tint { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+.bg-green-tint { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.bg-cyan-tint { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
+
+.notification-heading {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+}
+.notification-desc {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+.glass-dropdown {
+    background: rgba(18, 24, 41, 0.94) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+}
+[data-theme="light"] .glass-dropdown {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+</style>

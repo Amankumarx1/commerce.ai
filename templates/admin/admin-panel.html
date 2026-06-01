@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Advanced Admin Panel - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-shield-quarter text-gradient"></i> Advanced Administration Panel</h1>
+        <p>Master control console for managing system users, course directories, assignment repositories, and database subsystems.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Registered Users</h3>
+            <h2>{{ users|length }}</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--danger); background: rgba(239, 68, 68, 0.15);"><i class="bx bx-user-circle"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Course Batches</h3>
+            <h2>{{ classes|length }}</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-buildings"></i></div>
+    </div>
+
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info">
+            <h3>Assignments</h3>
+            <h2>{{ assignments|length }}</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-task"></i></div>
+    </div>
+</div>
+
+<div class="dashboard-grid-large mb-4">
+    <!-- User Directory -->
+    <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-group text-gradient"></i> User Directory Management</h3>
+            <span class="badge badge-primary">System Database: SQLite3</span>
+        </div>
+
+        <div class="table-responsive mb-4">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td><span class="badge badge-info">#{{ u.id }}</span></td>
+                        <td style="font-weight: 600;">{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% if u.role == 'admin' %}
+                            <span class="badge badge-danger">Admin</span>
+                            {% elif u.role == 'teacher' %}
+                            <span class="badge badge-primary">Teacher</span>
+                            {% else %}
+                            <span class="badge badge-success">Student</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ u.created_at[:10] }}</td>
+                        <td>
+                            <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;" onclick="showToast('User edit triggered for ID #{{ u.id }}', 'info')"><i class="bx bx-edit"></i> Edit</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="mb-3"><i class="bx bx-book-bookmark text-gradient"></i> Global Course Directory</h3>
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Batch ID</th>
+                        <th>Batch Name</th>
+                        <th>Code</th>
+                        <th>Instructor</th>
+                        <th>Created Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in classes %}
+                    <tr>
+                        <td><span class="badge badge-warning">#{{ c.id }}</span></td>
+                        <td style="font-weight: 600;">{{ c.name }}</td>
+                        <td><span class="badge badge-primary">{{ c.code }}</span></td>
+                        <td>{{ c.teacher_name }}</td>
+                        <td>{{ c.created_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- System Subsystems & AI Console -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <div class="glass-card slide-up" style="animation-delay: 0.5s;">
+            <h3 class="mb-2"><i class="bx bx-server text-gradient"></i> System Subsystems</h3>
+            <div class="activity-feed">
+                <div class="activity-item">
+                    <div class="activity-left">
+                        <div class="activity-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-check-circle"></i></div>
+                        <div class="activity-details">
+                            <h4>SQLite Storage Engine</h4>
+                            <p>database.db • 100% Operational</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-left">
+                        <div class="activity-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-bot"></i></div>
+                        <div class="activity-details">
+                            <h4>AI Integration Subsystem</h4>
+                            <p>Google Gemini / Fallback Active</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-left">
+                        <div class="activity-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-shield-check"></i></div>
+                        <div class="activity-details">
+                            <h4>Security Subsystem</h4>
+                            <p>Werkzeug PBKDF2 Hashing Active</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.6s;">
+            <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Master Console</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Test AI subsystem responses, verify prompt parsing, and monitor simulated tutor latency.</p>
+            <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Master Console</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

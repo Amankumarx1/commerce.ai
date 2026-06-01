@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="error-wrapper flex-center" style="min-height: calc(100vh - 140px); text-align: center;">
+    <div class="glass-card error-card slide-up" style="padding: 48px; max-width: 540px;">
+        {% block error_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

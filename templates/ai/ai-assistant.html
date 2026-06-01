@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}Accounts.AI Copilot - AI Commerce Operating System{% endblock %}
+
+{% block extra_css %}
+<style>
+.ai-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 200px);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-glass);
+}
+
+.ai-chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ai-message {
+    display: flex;
+    max-width: 80%;
+}
+
+.ai-message.user {
+    align-self: flex-end;
+}
+
+.ai-message.ai {
+    align-self: flex-start;
+}
+
+.msg-bubble {
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.ai-message.user .msg-bubble {
+    background: var(--accent-gradient);
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.ai-message.ai .msg-bubble {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 4px;
+}
+
+.ai-input-area {
+    padding: 20px;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ai-chips-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.ai-chip {
+    padding: 6px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.ai-chip:hover {
+    background: var(--accent-glow);
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 20px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    align-self: flex-start;
+}
+
+.dot {
+    width: 8px; height: 8px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px; margin-bottom: 24px;">
+    <div class="flex-between">
+        <div class="profile-info">
+            <h1><i class="bx bx-bot text-gradient"></i> Accounts.AI Copilot</h1>
+            <p>Generate journal entries automatically, analyze financial health, detect accounting mistakes, suggest rectification entries, and generate viva questions.</p>
+        </div>
+        <div class="flex-center gap-3">
+            <button class="btn btn-secondary" onclick="toggleBilingual()" id="lang-btn"><i class="bx bx-world"></i> <span>Switch to Hindi / हिंदी</span></button>
+            <button class="btn btn-primary pulse-glow" onclick="simulateVoiceAI()"><i class="bx bx-microphone"></i> Voice AI Assistant</button>
+        </div>
+    </div>
+</div>
+
+<div class="ai-chat-container slide-up">
+    <div class="ai-chat-box" id="ai-chat-box">
+        <div class="ai-message ai" id="welcome-msg">
+            <div class="msg-bubble">
+                <h3>👋 Hello {{ session.get('user_name', '') }}! I am Accounts.AI Copilot.</h3>
+                <p style="margin-top: 8px; color: var(--text-secondary);">I am your advanced AI Accounting Copilot. I can automatically generate journal entries from invoices, visually explain complex accounting standards, audit financial statements for errors, suggest rectification entries, or create custom practice assignments. How can I empower your commerce workflow today?</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-input-area">
+        <div class="ai-chips-container">
+            <div class="ai-chip" data-prompt="Generate journal entries for: Commenced business with cash 10L, bought machinery 2L, sold goods 1.5L">⚡ Auto-Generate Journal Entries</div>
+            <div class="ai-chip" data-prompt="Analyze the financial health of my business based on current ratios and comparative statements">📊 Business Health Analysis</div>
+            <div class="ai-chip" data-prompt="Detect accounting mistakes in my books and suggest rectification entries">🔍 Detect Mistakes & Rectify</div>
+            <div class="ai-chip" data-prompt="Generate 5 challenging Viva Voce questions on Final Accounts adjustments">🎓 Generate Viva Questions</div>
+            <div class="ai-chip" data-prompt="Create a comprehensive practice assignment for my accounting class">📝 Create Teacher Assignment</div>
+            <div class="ai-chip" data-prompt="Explain the difference between Straight Line and Written Down Value depreciation visually">📉 Visual Concept Explanation</div>
+        </div>
+
+        <form id="ai-chat-form" class="flex-between gap-2">
+            <input type="text" id="ai-prompt" class="form-control" placeholder="Ask Accounts.AI Copilot anything... (Ctrl + Space)" style="flex: 1;" required autocomplete="off">
+            <button type="submit" class="btn btn-primary" style="padding: 14px 28px;"><i class="bx bx-send"></i> Send</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let isHindi = false;
+
+function toggleBilingual() {
+    isHindi = !isHindi;
+    const langBtn = document.getElementById('lang-btn');
+    const welcomeMsg = document.querySelector('#welcome-msg .msg-bubble');
+    
+    if (isHindi) {
+        langBtn.innerHTML = '<i class="bx bx-world"></i> <span>Switch to English</span>';
+        if (welcomeMsg) {
+            welcomeMsg.innerHTML = `
+                <h3>👋 नमस्ते ${"{{ session.get('user_name', '') }}"}! मैं आपका Accounts.AI Copilot हूँ।</h3>
+                <p style="margin-top: 8px; color: var(--text-secondary);">मैं आपका उन्नत AI अकाउंटिंग कोपायलट हूँ। मैं चालान से स्वचालित रूप से जर्नल प्रविष्टियाँ उत्पन्न कर सकता हूँ, जटिल लेखांकन मानकों को समझा सकता हूँ, त्रुटियों के लिए वित्तीय विवरणों का ऑडिट कर सकता हूँ, सुधार प्रविष्टियों का सुझाव दे सकता हूँ, या कस्टम अभ्यास असाइनमेंट बना सकता हूँ। आज मैं आपकी वाणिज्य कार्यप्रवाह में कैसे मदद कर सकता हूँ?</p>
+            `;
+        }
+        showToast("AI Copilot switched to Hindi / हिंदी mode!", "success");
+    } else {
+        langBtn.innerHTML = '<i class="bx bx-world"></i> <span>Switch to Hindi / हिंदी</span>';
+        if (welcomeMsg) {
+            welcomeMsg.innerHTML = `
+                <h3>👋 Hello ${"{{ session.get('user_name', '') }}"}! I am Accounts.AI Copilot.</h3>
+                <p style="margin-top: 8px; color: var(--text-secondary);">I am your advanced AI Accounting Copilot. I can automatically generate journal entries from invoices, visually explain complex accounting standards, audit financial statements for errors, suggest rectification entries, or create custom practice assignments. How can I empower your commerce workflow today?</p>
+            `;
+        }
+        showToast("AI Copilot switched to English mode!", "success");
+    }
+}
+
+function simulateVoiceAI() {
+    showToast("Voice AI Assistant listening... Speak your transaction or doubt!", "info");
+    setTimeout(() => {
+        const input = document.getElementById('ai-prompt');
+        if (input) {
+            input.value = isHindi ? "मशीनरी खरीदी 2 लाख रुपये नकद में, इसकी जर्नल एंट्री क्या होगी?" : "Purchased machinery for ₹2,00,000 cash. What is the journal entry?";
+            document.getElementById('ai-chat-form')?.dispatchEvent(new Event('submit'));
+        }
+    }, 3000);
+}
+</script>
+{% endblock %}

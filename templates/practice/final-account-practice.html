@@ -1,0 +1,973 @@
+{% extends 'base.html' %}
+
+{% block title %}Final Accounts Practice Set - Accounts.AI{% endblock %}
+
+{% block content %}
+<style>
+    /* Responsive Mode Toggling */
+    @media (min-width: 993px) {
+        .desktop-only-layout { display: block; }
+        .mobile-only-layout { display: none; }
+    }
+    @media (max-width: 992px) {
+        .desktop-only-layout { display: none; }
+        .mobile-only-layout { display: block; }
+        
+        /* Apply custom dark slate theme specifically for the mobile builder */
+        body {
+            background-color: #0b0f19 !important;
+        }
+        .main-content {
+            padding: 12px !important;
+            margin-bottom: 240px !important; /* Extra padding for bottom sheet drawer */
+        }
+    }
+
+    /* Premium Mobile Builder Styling matching Mockup */
+    .mobile-builder-theme {
+        color: #f8fafc;
+        font-family: var(--font-heading);
+    }
+    .mobile-header-subtitle {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+    }
+    .mobile-section-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #94a3b8;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    /* Unallocated Scroll Container */
+    .mobile-cards-scroll-wrapper {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 4px 4px 16px 4px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+    .mobile-cards-scroll-wrapper::-webkit-scrollbar {
+        height: 6px;
+    }
+    .mobile-cards-scroll-wrapper::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+    }
+
+    /* Unallocated Trial Balance Cards */
+    .mobile-item-card {
+        flex: 0 0 160px;
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+    }
+    .mobile-item-card:hover {
+        transform: translateY(-2px);
+    }
+    .mobile-item-card.debit-card {
+        border-left: 3px solid #3b82f6;
+    }
+    .mobile-item-card.credit-card {
+        border-left: 3px solid #f59e0b;
+    }
+    
+    .card-header-badge {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.65rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+    .card-header-badge .badge-text-debit { color: #3b82f6; }
+    .card-header-badge .badge-text-credit { color: #f59e0b; }
+    
+    .card-item-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #f1f5f9;
+        margin-bottom: 4px;
+    }
+    .card-item-amount {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        font-weight: 700;
+    }
+
+    /* Dropzones / Category Groups */
+    .statement-category-section {
+        margin-bottom: 24px;
+    }
+    .statement-category-section-title {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #818cf8;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(129, 140, 248, 0.15);
+        padding-bottom: 4px;
+    }
+    .statement-category-section.trading-sec .statement-category-section-title { color: #3b82f6; border-color: rgba(59, 130, 246, 0.15); }
+    .statement-category-section.pl-sec .statement-category-section-title { color: #c084fc; border-color: rgba(192, 132, 252, 0.15); }
+    .statement-category-section.bs-sec .statement-category-section-title { color: #38bdf8; border-color: rgba(56, 189, 248, 0.15); }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .dropzone-container {
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 12px;
+    }
+    .dropzone-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #94a3b8;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .dropzone-label i {
+        font-size: 1rem;
+    }
+    .dropzone-label.debit-label i { color: #3b82f6; }
+    .dropzone-label.credit-label i { color: #f59e0b; }
+    
+    /* Dotted Drop Placeholder */
+    .dropzone-slot {
+        border: 1px dashed rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        color: #64748b;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+    }
+    .dropzone-slot:hover {
+        background: rgba(255, 255, 255, 0.02);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+    
+    /* Embedded card when allocated */
+    .allocated-item {
+        width: 100%;
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 8px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        animation: fadeIn 0.2s ease;
+    }
+    .allocated-item:hover {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+    .allocated-item-name {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #f1f5f9;
+    }
+    .allocated-item-amount {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #cbd5e1;
+    }
+    .allocated-item-remove-icon {
+        font-size: 0.9rem;
+        color: #94a3b8;
+    }
+    .allocated-item:hover .allocated-item-remove-icon {
+        color: #ef4444;
+    }
+
+    /* Fixed Bottom Sheet Drawer */
+    .mobile-bottom-drawer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 12px 16px 20px 16px;
+        z-index: 1050;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
+    }
+    .drawer-handle {
+        width: 40px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        margin: 0 auto 12px auto;
+    }
+    .drawer-stats-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    .drawer-stat-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 8px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .drawer-stat-item span {
+        font-size: 0.75rem;
+        color: #94a3b8;
+    }
+    .drawer-stat-item strong {
+        font-size: 1.05rem;
+        color: #38bdf8;
+    }
+    .drawer-stat-item strong.success-color {
+        color: #4ade80;
+    }
+    
+    .drawer-action-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    .drawer-status-box {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .drawer-status-box span {
+        font-size: 0.65rem;
+        color: #94a3b8;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .drawer-status-box strong {
+        font-size: 0.85rem;
+        color: #f59e0b;
+        font-weight: 800;
+    }
+    .drawer-status-box strong.tally-success {
+        color: #4ade80;
+    }
+    
+    /* Glow effect for AI Tutor Guidance matching mockup */
+    .drawer-ai-guidance-card {
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        border-radius: 8px;
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    .drawer-ai-guidance-card i {
+        font-size: 1.2rem;
+        color: #38bdf8;
+        margin-top: 2px;
+    }
+    .drawer-ai-guidance-card-content h5 {
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: #38bdf8;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+        letter-spacing: 0.5px;
+    }
+    .drawer-ai-guidance-card-content p {
+        font-size: 0.72rem;
+        color: #cbd5e1;
+        line-height: 1.3;
+    }
+
+    /* Premium Quick Allocation Modal styling */
+    .alloc-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+        z-index: 1200;
+        display: none;
+        align-items: flex-end;
+    }
+    .alloc-modal-overlay.active {
+        display: flex;
+    }
+    .alloc-modal-content {
+        width: 100%;
+        background: #0f172a;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px 20px 0 0;
+        padding: 20px;
+        box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
+        animation: slideUpModal 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes slideUpModal {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+    }
+    .alloc-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+    .alloc-modal-header h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #fff;
+    }
+    .alloc-modal-header button {
+        background: none;
+        border: none;
+        color: #94a3b8;
+        font-size: 1.4rem;
+        cursor: pointer;
+    }
+    .alloc-option-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .alloc-option-btn {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: 12px 16px;
+        color: #cbd5e1;
+        text-align: left;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+    }
+    .alloc-option-btn:hover {
+        background: rgba(99, 102, 241, 0.1);
+        border-color: rgba(99, 102, 241, 0.3);
+        color: #fff;
+    }
+</style>
+
+<!-- 1. DESKTOP LAYOUT (PC View) -->
+<div class="desktop-only-layout">
+    <div class="profile-header slide-down" style="padding: 24px 32px;">
+        <div class="profile-info">
+            <h1><i class="bx bx-building-house text-gradient"></i> Final Accounts Practice Set</h1>
+            <p>Practice allocating trial balance items into Trading, P&L, and Balance Sheet statements to achieve a perfect tally.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid-large mb-4">
+        <!-- Left Column: Interactive Builder Form -->
+        <div class="glass-card slide-up">
+            <div class="flex-between mb-3">
+                <div>
+                    <span class="badge badge-primary mb-1">Practical Simulation</span>
+                    <h3><i class="bx bx-cog text-gradient"></i> Item Allocation Table</h3>
+                </div>
+                <a href="{{ url_for('simulation_final_accounts') }}" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;"><i class="bx bx-fullscreen"></i> Fullscreen Mode</a>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px;">
+                Classify each Trial Balance item below into its correct financial statement destination. When finished, click "Build Financial Statements" to calculate Gross Profit, Net Profit, and verify your Balance Sheet tally.
+            </p>
+            
+            <form id="final-account-builder">
+                <div class="table-responsive mb-3">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Trial Balance Item</th>
+                                <th>Amount (₹)</th>
+                                <th>Target Statement / Classification</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fa-items-container">
+                            <tr class="fa-item">
+                                <td style="font-weight: 600;">Opening Stock</td>
+                                <td><input type="number" class="form-control fa-amount" value="50000" readonly style="padding:6px 10px;"></td>
+                                <td>
+                                    <select class="form-select fa-type" style="padding:6px 10px;">
+                                        <option value="trading_dr" selected>Trading A/c (Dr. - Direct Exp)</option>
+                                        <option value="trading_cr">Trading A/c (Cr. - Direct Rev)</option>
+                                        <option value="pl_dr">P&L A/c (Dr. - Indirect Exp)</option>
+                                        <option value="pl_cr">P&L A/c (Cr. - Other Income)</option>
+                                        <option value="asset">Balance Sheet (Asset)</option>
+                                        <option value="liability">Balance Sheet (Liability)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="fa-item">
+                                <td style="font-weight: 600;">Purchases</td>
+                                <td><input type="number" class="form-control fa-amount" value="150000" readonly style="padding:6px 10px;"></td>
+                                <td>
+                                    <select class="form-select fa-type" style="padding:6px 10px;">
+                                        <option value="trading_dr" selected>Trading A/c (Dr. - Direct Exp)</option>
+                                        <option value="trading_cr">Trading A/c (Cr. - Direct Rev)</option>
+                                        <option value="pl_dr">P&L A/c (Dr. - Indirect Exp)</option>
+                                        <option value="pl_cr">P&L A/c (Cr. - Other Income)</option>
+                                        <option value="asset">Balance Sheet (Asset)</option>
+                                        <option value="liability">Balance Sheet (Liability)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="fa-item">
+                                <td style="font-weight: 600;">Sales</td>
+                                <td><input type="number" class="form-control fa-amount" value="300000" readonly style="padding:6px 10px;"></td>
+                                <td>
+                                    <select class="form-select fa-type" style="padding:6px 10px;">
+                                        <option value="trading_dr">Trading A/c (Dr. - Direct Exp)</option>
+                                        <option value="trading_cr" selected>Trading A/c (Cr. - Direct Rev)</option>
+                                        <option value="pl_dr">P&L A/c (Dr. - Indirect Exp)</option>
+                                        <option value="pl_cr">P&L A/c (Cr. - Other Income)</option>
+                                        <option value="asset">Balance Sheet (Asset)</option>
+                                        <option value="liability">Balance Sheet (Liability)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="fa-item">
+                                <td style="font-weight: 600;">Salary & Wages</td>
+                                <td><input type="number" class="form-control fa-amount" value="40000" readonly style="padding:6px 10px;"></td>
+                                <td>
+                                    <select class="form-select fa-type" style="padding:6px 10px;">
+                                        <option value="trading_dr">Trading A/c (Dr. - Direct Exp)</option>
+                                        <option value="trading_cr">Trading A/c (Cr. - Direct Rev)</option>
+                                        <option value="pl_dr" selected>P&L A/c (Dr. - Indirect Exp)</option>
+                                        <option value="pl_cr">P&L A/c (Cr. - Other Income)</option>
+                                        <option value="asset">Balance Sheet (Asset)</option>
+                                        <option value="liability">Balance Sheet (Liability)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="fa-item">
+                                <td style="font-weight: 600;">Machinery</td>
+                                <td><input type="number" class="form-control fa-amount" value="200000" readonly style="padding:6px 10px;"></td>
+                                <td>
+                                    <select class="form-select fa-type" style="padding:6px 10px;">
+                                        <option value="trading_dr">Trading A/c (Dr. - Direct Exp)</option>
+                                        <option value="trading_cr">Trading A/c (Cr. - Direct Rev)</option>
+                                        <option value="pl_dr">P&L A/c (Dr. - Indirect Exp)</option>
+                                        <option value="pl_cr">P&L A/c (Cr. - Other Income)</option>
+                                        <option value="asset" selected>Balance Sheet (Asset)</option>
+                                        <option value="liability">Balance Sheet (Liability)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="fa-item">
+                                <td style="font-weight: 600;">Capital</td>
+                                <td><input type="number" class="form-control fa-amount" value="140000" readonly style="padding:6px 10px;"></td>
+                                <td>
+                                    <select class="form-select fa-type" style="padding:6px 10px;">
+                                        <option value="trading_dr">Trading A/c (Dr. - Direct Exp)</option>
+                                        <option value="trading_cr">Trading A/c (Cr. - Direct Rev)</option>
+                                        <option value="pl_dr">P&L A/c (Dr. - Indirect Exp)</option>
+                                        <option value="pl_cr">P&L A/c (Cr. - Other Income)</option>
+                                        <option value="asset">Balance Sheet (Asset)</option>
+                                        <option value="liability" selected>Balance Sheet (Liability)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;"><i class="bx bx-calculator"></i> Build Financial Statements</button>
+            </form>
+        </div>
+
+        <!-- Right Column: Live Results Panel & AI Help -->
+        <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+            <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+                <h3 class="mb-3"><i class="bx bx-bar-chart-alt text-gradient"></i> Live Extraction Results</h3>
+                <div class="flex-between mb-2 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+                    <span>Gross Profit (Trading A/c):</span>
+                    <strong id="gp-result" style="color: var(--info); font-size: 1.1rem;">₹0.00</strong>
+                </div>
+                <div class="flex-between mb-2 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+                    <span>Net Profit (P&L A/c):</span>
+                    <strong id="np-result" style="color: var(--success); font-size: 1.1rem;">₹0.00</strong>
+                </div>
+                <div class="flex-between mb-2 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+                    <span>Total Assets:</span>
+                    <strong id="bs-assets" style="font-size: 1.1rem;">₹0.00</strong>
+                </div>
+                <div class="flex-between mb-3 p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm);">
+                    <span>Total Liabilities + Capital:</span>
+                    <strong id="bs-liabilities" style="font-size: 1.1rem;">₹0.00</strong>
+                </div>
+                <div class="flex-between p-3" style="background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                    <span style="font-weight: 600;">Balance Sheet Tally:</span>
+                    <div id="bs-status"><span class="badge badge-info">Click "Build Statements" above</span></div>
+                </div>
+            </div>
+
+            <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+                <h3 class="mb-2"><i class="bx bx-bulb text-gradient"></i> Quick Tips</h3>
+                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-secondary);">
+                    <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--info);">
+                        <strong>Direct vs Indirect:</strong> Direct expenses (Wages, Carriage Inwards) go to Trading A/c. Indirect expenses (Salaries, Rent, Insurance) go to P&L A/c.
+                    </div>
+                    <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--success);">
+                        <strong>Balance Sheet Equation:</strong> Total Assets must always equal Total Liabilities plus Closing Capital (Opening Capital + Net Profit).
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+                <h3 class="mb-2"><i class="bx bx-bot text-gradient"></i> AI Final Accounts Helper</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">Mismatched Balance Sheet? Ask the AI Tutor to identify which item was misclassified!</p>
+                <a href="{{ url_for('ai_assistant_page') }}" class="btn btn-secondary" style="width: 100%;"><i class="bx bx-message-square-dots"></i> Open AI Assistant</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. HIGH-FIDELITY MOBILE LAYOUT (Mobile View) -->
+<div class="mobile-only-layout mobile-builder-theme">
+    <div class="mb-2 flex-between" style="align-items: center;">
+        <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; display: flex; align-items: center; gap: 4px; text-transform: uppercase;">
+            <i class="bx bx-time-five"></i> Interactive Builder
+        </span>
+    </div>
+    <h2 style="font-size: 1.6rem; font-weight: 800; color: #fff; margin-bottom: 4px;">Final Account Builder</h2>
+    <p class="mobile-header-subtitle">Drag items into correct categories for real-time AI validation.</p>
+
+    <!-- Unallocated Section Header -->
+    <div class="flex-between mb-3" style="align-items: center;">
+        <h3 style="font-size: 1rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; margin: 0;">
+            <i class="bx bx-list-check" style="font-size: 1.2rem; color: #3b82f6;"></i> Unallocated Trial Balance
+        </h3>
+        <span class="btn" style="padding: 4px 10px; font-size: 0.65rem; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; border-radius: 12px; font-weight: 800;">
+            SWIPE TO BROWSE
+        </span>
+    </div>
+
+    <!-- Scrollable Unallocated items list -->
+    <div class="mobile-cards-scroll-wrapper" id="mobile-unallocated-list">
+        <!-- Renders via JavaScript dynamically -->
+    </div>
+
+    <!-- TRADING ACCOUNT STATEMENT -->
+    <div class="statement-category-section trading-sec">
+        <h4 class="statement-category-section-title">Trading Account</h4>
+        <div class="category-grid">
+            <div class="dropzone-container">
+                <div class="dropzone-label debit-label"><span>Debit (Expenses)</span> <i class="bx bx-trending-down"></i></div>
+                <div class="dropzone-slot" id="dz-trading_dr" onclick="handleDropzoneClick('trading_dr')">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+            <div class="dropzone-container">
+                <div class="dropzone-label credit-label"><span>Credit (Revenue)</span> <i class="bx bx-trending-up"></i></div>
+                <div class="dropzone-slot" id="dz-trading_cr" onclick="handleDropzoneClick('trading_cr')">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFIT & LOSS STATEMENT -->
+    <div class="statement-category-section pl-sec">
+        <h4 class="statement-category-section-title">Profit & Loss</h4>
+        <div class="category-grid">
+            <div class="dropzone-container">
+                <div class="dropzone-label debit-label"><span>Debit (Indirect Exp)</span> <i class="bx bx-error-circle"></i></div>
+                <div class="dropzone-slot" id="dz-pl_dr" onclick="handleDropzoneClick('pl_dr')">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+            <div class="dropzone-container">
+                <div class="dropzone-label credit-label"><span>Credit (Other Income)</span> <i class="bx bx-plus-circle"></i></div>
+                <div class="dropzone-slot" id="dz-pl_cr" onclick="handleDropzoneClick('pl_cr')">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BALANCE SHEET STATEMENT -->
+    <div class="statement-category-section bs-sec">
+        <h4 class="statement-category-section-title">Balance Sheet</h4>
+        <div class="category-grid">
+            <div class="dropzone-container">
+                <div class="dropzone-label"><span>Assets</span> <i class="bx bx-detail" style="color: #38bdf8;"></i></div>
+                <div class="dropzone-slot" id="dz-asset" onclick="handleDropzoneClick('asset')">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+            <div class="dropzone-container">
+                <div class="dropzone-label"><span>Liabilities & Capital</span> <i class="bx bx-layer" style="color: #f43f5e;"></i></div>
+                <div class="dropzone-slot" id="dz-liability" onclick="handleDropzoneClick('liability')">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Fixed bottom drawer -->
+    <div class="mobile-bottom-drawer">
+        <div class="drawer-handle"></div>
+        <div class="drawer-stats-row">
+            <div class="drawer-stat-item">
+                <span>Gross Profit</span>
+                <strong id="m-gp-val">₹0.00</strong>
+            </div>
+            <div class="drawer-stat-item">
+                <span>Net Profit</span>
+                <strong class="success-color" id="m-np-val">₹0.00</strong>
+            </div>
+        </div>
+        <div class="drawer-action-row">
+            <div class="drawer-status-box">
+                <span>B/S TALLY STATUS</span>
+                <strong id="m-tally-status">PENDING ALLOCATION</strong>
+            </div>
+            <button class="btn btn-primary" onclick="reviewAllAllocations()" style="padding: 8px 16px; font-size: 0.8rem; border-radius: 20px; font-weight: 700;">REVIEW ALL</button>
+        </div>
+        <!-- AI Tutor guidance card matching Witty/mockup -->
+        <div class="drawer-ai-guidance-card">
+            <i class="bx bx-bot"></i>
+            <div class="drawer-ai-guidance-card-content">
+                <h5>AI Tutor Guidance</h5>
+                <p id="m-ai-guidance">Drag items from the unallocated box into their appropriate statements. I'll monitor your classifications in real time!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Allocation Modal overlay -->
+<div class="alloc-modal-overlay" id="allocation-modal" onclick="closeAllocationModal(event)">
+    <div class="alloc-modal-content" onclick="event.stopPropagation()">
+        <div class="alloc-modal-header">
+            <h3 id="alloc-modal-title">Allocate Item</h3>
+            <button onclick="toggleAllocationModal(false)">&times;</button>
+        </div>
+        <div class="alloc-option-list" id="alloc-options-container">
+            <!-- options load here -->
+        </div>
+    </div>
+</div>
+
+<!-- Load Simulation JS -->
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+
+<script>
+    // State Manager for Mobile Builder View
+    const mobileItems = [
+        { id: 1, name: "Opening Stock", amount: 50000, type: "debit", category: null },
+        { id: 2, name: "Purchases", amount: 150000, type: "debit", category: null },
+        { id: 3, name: "Sales", amount: 300000, type: "credit", category: null },
+        { id: 4, name: "Salary & Wages", amount: 40000, type: "debit", category: null },
+        { id: 5, name: "Machinery", amount: 200000, type: "debit", category: null },
+        { id: 6, name: "Capital", amount: 140000, type: "credit", category: null }
+    ];
+
+    let selectedItem = null;
+    let selectedDropzone = null;
+
+    // Render mobile cards & slots
+    function renderMobileBuilder() {
+        const scrollWrapper = document.getElementById('mobile-unallocated-list');
+        scrollWrapper.innerHTML = '';
+
+        // Render Unallocated list
+        const unallocated = mobileItems.filter(item => item.category === null);
+        if (unallocated.length === 0) {
+            scrollWrapper.innerHTML = `
+                <div style="width: 100%; text-align: center; padding: 20px; color: #64748b; font-size: 0.85rem; font-weight: 600;">
+                    <i class="bx bx-check-circle" style="font-size: 1.5rem; color: #4ade80; display: block; margin-bottom: 6px;"></i> All items allocated!
+                </div>
+            `;
+        } else {
+            unallocated.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `mobile-item-card ${item.type === 'debit' ? 'debit-card' : 'credit-card'}`;
+                card.onclick = () => openAllocationModalForItem(item);
+                card.innerHTML = `
+                    <div class="card-header-badge">
+                        <span class="${item.type === 'debit' ? 'badge-text-debit' : 'badge-text-credit'}">${item.type}</span>
+                        <i class="bx bx-grid-vertical" style="color: #475569;"></i>
+                    </div>
+                    <div class="card-item-name">${item.name}</div>
+                    <div class="card-item-amount">₹${item.amount.toLocaleString()}</div>
+                `;
+                scrollWrapper.appendChild(card);
+            });
+        }
+
+        // Render target dropzones
+        const categories = ['trading_dr', 'trading_cr', 'pl_dr', 'pl_cr', 'asset', 'liability'];
+        categories.forEach(cat => {
+            const slot = document.getElementById(`dz-${cat}`);
+            const allocated = mobileItems.filter(item => item.category === cat);
+            
+            if (allocated.length === 0) {
+                slot.innerHTML = `
+                    <i class="bx bx-plus" style="font-size: 1.1rem; color: #475569;"></i>
+                    <span>Tap to select item and assign here</span>
+                `;
+            } else {
+                slot.innerHTML = '';
+                allocated.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'allocated-item';
+                    itemDiv.onclick = (e) => {
+                        e.stopPropagation();
+                        deallocateItem(item.id);
+                    };
+                    itemDiv.innerHTML = `
+                        <div class="allocated-item-name">${item.name}</div>
+                        <div class="allocated-item-amount">₹${item.amount.toLocaleString()}</div>
+                        <i class="bx bx-x allocated-item-remove-icon"></i>
+                    `;
+                    slot.appendChild(itemDiv);
+                });
+            }
+        });
+
+        // Run calculations
+        calculateMobileResults();
+    }
+
+    // Allocate item to category
+    function allocateItem(itemId, category) {
+        const item = mobileItems.find(i => i.id === itemId);
+        if (item) {
+            item.category = category;
+            renderMobileBuilder();
+        }
+    }
+
+    // Deallocate item back to unallocated pool
+    function deallocateItem(itemId) {
+        const item = mobileItems.find(i => i.id === itemId);
+        if (item) {
+            item.category = null;
+            renderMobileBuilder();
+        }
+    }
+
+    // Handles slot click - opens selector modal for unallocated items
+    function handleDropzoneClick(category) {
+        selectedDropzone = category;
+        const unallocated = mobileItems.filter(item => item.category === null);
+        
+        const modal = document.getElementById('allocation-modal');
+        const title = document.getElementById('alloc-modal-title');
+        const container = document.getElementById('alloc-options-container');
+
+        title.innerText = `Assign Item to ${getCategoryDisplayName(category)}`;
+        container.innerHTML = '';
+
+        if (unallocated.length === 0) {
+            container.innerHTML = `<p style="color: #64748b; padding: 12px; font-size: 0.85rem;">No unallocated items available.</p>`;
+        } else {
+            unallocated.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'alloc-option-btn';
+                btn.onclick = () => {
+                    allocateItem(item.id, category);
+                    toggleAllocationModal(false);
+                };
+                btn.innerHTML = `
+                    <span>${item.name} (${item.type.toUpperCase()})</span>
+                    <strong>₹${item.amount.toLocaleString()}</strong>
+                `;
+                container.appendChild(btn);
+            });
+        }
+        toggleAllocationModal(true);
+    }
+
+    // Handles unallocated card click - opens statement selector modal
+    function openAllocationModalForItem(item) {
+        selectedItem = item;
+        const modal = document.getElementById('allocation-modal');
+        const title = document.getElementById('alloc-modal-title');
+        const container = document.getElementById('alloc-options-container');
+
+        title.innerText = `Allocate ${item.name}`;
+        container.innerHTML = '';
+
+        const categories = [
+            { code: 'trading_dr', name: 'Trading A/c (Debit - Direct Exp)' },
+            { code: 'trading_cr', name: 'Trading A/c (Credit - Direct Rev)' },
+            { code: 'pl_dr', name: 'P&L A/c (Debit - Indirect Exp)' },
+            { code: 'pl_cr', name: 'P&L A/c (Credit - Other Income)' },
+            { code: 'asset', name: 'Balance Sheet (Asset)' },
+            { code: 'liability', name: 'Balance Sheet (Liability)' }
+        ];
+
+        categories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'alloc-option-btn';
+            btn.onclick = () => {
+                allocateItem(item.id, cat.code);
+                toggleAllocationModal(false);
+            };
+            btn.innerHTML = `
+                <span>${cat.name}</span>
+                <i class="bx bx-chevron-right" style="color: #4f46e5;"></i>
+            `;
+            container.appendChild(btn);
+        });
+
+        toggleAllocationModal(true);
+    }
+
+    function toggleAllocationModal(show) {
+        const modal = document.getElementById('allocation-modal');
+        if (show) modal.classList.add('active');
+        else modal.classList.remove('active');
+    }
+
+    function closeAllocationModal(e) {
+        toggleAllocationModal(false);
+    }
+
+    function getCategoryDisplayName(cat) {
+        switch (cat) {
+            case 'trading_dr': return 'Trading Debit (Direct Exp)';
+            case 'trading_cr': return 'Trading Credit (Direct Rev)';
+            case 'pl_dr': return 'P&L Debit (Indirect Exp)';
+            case 'pl_cr': return 'P&L Credit (Other Income)';
+            case 'asset': return 'Balance Sheet Assets';
+            case 'liability': return 'Balance Sheet Liabilities';
+            default: return 'Category';
+        }
+    }
+
+    // Dynamic extraction results calculation
+    function calculateMobileResults() {
+        let tradingDr = 0, tradingCr = 0;
+        let plDr = 0, plCr = 0;
+        let assets = 0, liabilities = 0;
+
+        mobileItems.forEach(item => {
+            if (item.category === 'trading_dr') tradingDr += item.amount;
+            else if (item.category === 'trading_cr') tradingCr += item.amount;
+            else if (item.category === 'pl_dr') plDr += item.amount;
+            else if (item.category === 'pl_cr') plCr += item.amount;
+            else if (item.category === 'asset') assets += item.amount;
+            else if (item.category === 'liability') liabilities += item.amount;
+        });
+
+        const grossProfit = tradingCr - tradingDr;
+        if (grossProfit > 0) plCr += grossProfit;
+        else plDr += Math.abs(grossProfit);
+
+        const netProfit = plCr - plDr;
+        if (netProfit > 0) liabilities += netProfit;
+        else liabilities -= Math.abs(netProfit);
+
+        // Update Bottom Drawer UI
+        document.getElementById('m-gp-val').innerText = `₹${grossProfit.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        document.getElementById('m-np-val').innerText = `₹${netProfit.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+
+        const unallocatedCount = mobileItems.filter(item => item.category === null).length;
+        const tallyStatus = document.getElementById('m-tally-status');
+        const guidanceText = document.getElementById('m-ai-guidance');
+
+        if (unallocatedCount > 0) {
+            tallyStatus.innerText = 'PENDING ALLOCATION';
+            tallyStatus.className = '';
+            guidanceText.innerText = "Assign all unallocated trial balance items. I will calculate Gross Profit and Net Profit instantly!";
+        } else {
+            const difference = Math.abs(assets - liabilities);
+            if (difference < 0.01) {
+                tallyStatus.innerText = 'BALANCED & TALLIED! 🎉';
+                tallyStatus.className = 'tally-success';
+                guidanceText.innerText = "Excellent work! Your Balance Sheet equation tallies perfectly (Assets = Liabilities + Closing Capital)!";
+            } else {
+                tallyStatus.innerText = `MISMATCH (₹${difference.toLocaleString()})`;
+                tallyStatus.className = '';
+                
+                // Smart feedback guidance tip
+                if (mobileItems.find(i => i.name === 'Machinery').category !== 'asset') {
+                    guidanceText.innerText = "Tip: Machinery is a long-term resource. Try moving it to the Balance Sheet Assets dropzone!";
+                } else if (mobileItems.find(i => i.name === 'Capital').category !== 'liability') {
+                    guidanceText.innerText = "Tip: Owner's Equity Capital belongs to the Balance Sheet Liabilities & Capital dropzone!";
+                } else {
+                    guidanceText.innerText = "Check your Trading vs P&L expenses. Direct items go to Trading, while administrative costs like Salary go to P&L!";
+                }
+            }
+        }
+    }
+
+    // Bottom Sheet action button
+    function reviewAllAllocations() {
+        const unallocated = mobileItems.filter(item => item.category === null);
+        if (unallocated.length > 0) {
+            showToast(`You have ${unallocated.length} unallocated items remaining!`, "warning");
+        } else {
+            let assets = 0, liabilities = 0;
+            mobileItems.forEach(item => {
+                if (item.category === 'asset') assets += item.amount;
+                else if (item.category === 'liability') liabilities += item.amount;
+            });
+            // Account for net profit adjustment
+            let tradingDr = 0, tradingCr = 0, plDr = 0, plCr = 0;
+            mobileItems.forEach(item => {
+                if (item.category === 'trading_dr') tradingDr += item.amount;
+                else if (item.category === 'trading_cr') tradingCr += item.amount;
+                else if (item.category === 'pl_dr') plDr += item.amount;
+                else if (item.category === 'pl_cr') plCr += item.amount;
+            });
+            const grossProfit = tradingCr - tradingDr;
+            if (grossProfit > 0) plCr += grossProfit; else plDr += Math.abs(grossProfit);
+            const netProfit = plCr - plDr;
+            if (netProfit > 0) liabilities += netProfit; else liabilities -= Math.abs(netProfit);
+
+            if (Math.abs(assets - liabilities) < 0.01) {
+                showToast("Perfect score! Balance Sheet tallies flawlessly.", "success");
+            } else {
+                showToast(`Allocation complete but mismatch found! Difference: ₹${Math.abs(assets - liabilities).toLocaleString()}`, "danger");
+            }
+        }
+    }
+
+    // Initialize mobile view rendering on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMobileBuilder();
+    });
+</script>
+{% endblock %}
+

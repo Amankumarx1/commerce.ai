@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard - Accounts.AI{% endblock %}
+
+{% block content %}
+<style>
+:root {
+    --dash-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --card-border: rgba(226, 232, 240, 0.8);
+    --card-shadow: 0 4px 15px rgba(148, 163, 184, 0.04);
+    --text-main: #1e293b;
+    --text-sub: #64748b;
+    --stat-val: #0f172a;
+}
+
+[data-theme="dark"] {
+    --dash-bg: #0b0f19;
+    --card-bg: rgba(20, 27, 45, 0.6);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --stat-val: #ffffff;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+.float-element {
+    animation: float 4s ease-in-out infinite;
+}
+
+.dashboard-banner-illustration {
+    max-height: 120px;
+    flex-shrink: 0;
+}
+
+/* Welcome Card Custom */
+.welcome-card-custom {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    padding: 24px 32px !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-right: 24px;
+}
+
+.welcome-avatar-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-status-dot {
+    width: 16px;
+    height: 16px;
+    background-color: #10b981;
+    border: 3px solid var(--card-bg);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-text-info h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main) !important;
+    margin-bottom: 6px;
+}
+
+.welcome-text-info p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-sub) !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Stat Cards Custom */
+.stat-card-custom {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+    box-shadow: var(--card-shadow) !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stat-card-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(148, 163, 184, 0.08);
+}
+
+.stat-xp { border-left: 5px solid #818cf8 !important; }
+.stat-acc { border-left: 5px solid #10b981 !important; }
+.stat-time { border-left: 5px solid #fb923c !important; }
+
+.stat-info-custom h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-sub) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.stat-info-custom h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--stat-val) !important;
+    margin-bottom: 8px;
+}
+
+.stat-trend {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #10b981 !important;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.stat-icon-custom {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.icon-xp { background: #f5f3ff; color: #818cf8; }
+.icon-acc { background: #ecfdf5; color: #10b981; }
+.icon-time { background: #fffbeb; color: #fb923c; }
+
+[data-theme="dark"] .icon-xp { background: rgba(129, 140, 248, 0.15); }
+[data-theme="dark"] .icon-acc { background: rgba(16, 185, 129, 0.15); }
+[data-theme="dark"] .icon-time { background: rgba(251, 146, 60, 0.15); }
+</style>
+
+<div class="welcome-card-custom slide-down">
+    <div class="flex-center">
+        <div class="welcome-avatar-wrapper">
+            <div class="welcome-avatar-circle">{{ session.get('user_name', 'T')[0] }}</div>
+            <div class="welcome-status-dot"></div>
+        </div>
+        <div class="welcome-text-info">
+            <h1><span id="dynamic-greeting">Welcome</span>, {{ session.get('user_name', 'Faculty Member') }}! 🎓</h1>
+            <p><i class="bx bx-chalkboard" style="margin-right: 6px; font-size: 1.05rem; color: #0ea5e9;"></i> Instructor Portal • Faculty of Commerce & Management</p>
+        </div>
+    </div>
+    <div class="hide-on-mobile">
+        <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="dashboard-banner-illustration">
+            <!-- Background sparkles -->
+            <path d="M220 20 L223 25 L228 26 L223 27 L220 32 L217 27 L212 26 L217 25 Z" fill="#c084fc" opacity="0.6"/>
+            <path d="M175 95 L177 98 L181 99 L177 100 L175 103 L173 100 L169 99 L173 98 Z" fill="#818cf8" opacity="0.6"/>
+            
+            <!-- Whiteboard Graph -->
+            <rect x="15" y="15" width="60" height="40" rx="4" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="20" y1="45" x2="65" y2="45" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="25" y1="45" x2="25" y2="20" stroke="#cbd5e1" stroke-width="1.5"/>
+            <path d="M25 45 L35 32 L45 38 L60 22" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="60" cy="22" r="2" fill="#6366f1"/>
+            
+            <!-- Teacher desk / chair -->
+            <path d="M110 105 L200 105" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            
+            <!-- Body (Faculty Purple/Teal clothing) -->
+            <path d="M125 105 C125 80 140 70 155 70 C170 70 185 80 185 105 Z" fill="#0ea5e9"/>
+            
+            <!-- Head with glasses -->
+            <circle cx="155" cy="55" r="13" fill="#fed7aa"/>
+            <rect x="145" y="51" width="8" height="5" rx="1.5" stroke="#1e293b" stroke-width="1.5" fill="none"/>
+            <rect x="157" y="51" width="8" height="5" rx="1.5" stroke="#1e293b" stroke-width="1.5" fill="none"/>
+            <line x1="153" y1="53" x2="157" y2="53" stroke="#1e293b" stroke-width="1.5"/>
+            
+            <!-- Hair -->
+            <path d="M142 53 C142 40 168 40 168 53 C168 48 162 45 155 45 C148 45 142 48 142 53 Z" fill="#475569"/>
+            
+            <!-- Smile -->
+            <path d="M153 62 Q155 64 157 62" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
+            
+            <!-- Pointer stick / pointing hand -->
+            <path d="M125 80 L95 65" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="dashboard-grid mb-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;">
+    <div class="stat-card-custom stat-xp slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info-custom">
+            <h3>My Classes</h3>
+            <h2>{{ classes|length }}</h2>
+            <span class="stat-trend"><i class="bx bx-check"></i> Active Batch</span>
+        </div>
+        <div class="stat-icon-custom icon-xp"><i class="bx bx-book-bookmark"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-acc slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info-custom">
+            <h3>Assignments Created</h3>
+            <h2>{{ assignments|length }}</h2>
+            <span class="stat-trend"><i class="bx bx-task"></i> Assigned</span>
+        </div>
+        <div class="stat-icon-custom icon-acc"><i class="bx bx-task"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-time slide-up" style="animation-delay: 0.3s;">
+        <div class="stat-info-custom">
+            <h3>Question Bank</h3>
+            <h2>25+</h2>
+            <span class="stat-trend"><i class="bx bx-collection"></i> Available Items</span>
+        </div>
+        <div class="stat-icon-custom icon-time"><i class="bx bx-collection"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-acc slide-up" style="animation-delay: 0.35s; border-left: 5px solid #0ea5e9 !important;">
+        <div class="stat-info-custom">
+            <h3>Class Avg Accuracy</h3>
+            <h2>{{ class_accuracy }}%</h2>
+            <span class="stat-trend" style="color: #0ea5e9 !important;"><i class="bx bx-bullseye"></i> Live evaluation</span>
+        </div>
+        <div class="stat-icon-custom" style="background: rgba(14, 165, 233, 0.15); color: #0ea5e9;"><i class="bx bx-bullseye"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-xp slide-up" style="animation-delay: 0.4s; border-left: 5px solid #a855f7 !important;">
+        <div class="stat-info-custom">
+            <h3>Active Learners</h3>
+            <h2>{{ active_students }}</h2>
+            <span class="stat-trend" style="color: #a855f7 !important;"><i class="bx bx-user-voice"></i> Last 7 days</span>
+        </div>
+        <div class="stat-icon-custom" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;"><i class="bx bx-group"></i></div>
+    </div>
+
+    <div class="stat-card-custom stat-time slide-up" style="animation-delay: 0.45s; border-left: 5px solid #fb7185 !important;">
+        <div class="stat-info-custom">
+            <h3>Cumulative Study</h3>
+            <h2>{{ total_hours }} HRS</h2>
+            <span class="stat-trend" style="color: #fb7185 !important;"><i class="bx bx-timer"></i> Active practice</span>
+        </div>
+        <div class="stat-icon-custom" style="background: rgba(251, 113, 133, 0.15); color: #fb7185;"><i class="bx bx-timer"></i></div>
+    </div>
+</div>
+
+<!-- Main Dashboard Grid -->
+<div class="dashboard-grid-large mb-4">
+    <div class="glass-card slide-up" style="animation-delay: 0.4s;">
+        <div class="flex-between mb-3">
+            <h3><i class="bx bx-group text-gradient"></i> Managed Classes</h3>
+            <button class="btn btn-primary" data-modal-target="#createClassModal" style="padding: 8px 16px; font-size: 0.85rem;"><i class="bx bx-plus"></i> Create Class</button>
+        </div>
+
+        {% if classes %}
+        <div class="table-responsive mb-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Class Name</th>
+                        <th>Class Code</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in classes %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ c.name }}</td>
+                        <td><span class="badge badge-primary">{{ c.code }}</span></td>
+                        <td>{{ c.created_at[:10] }}</td>
+                        <td>
+                            <a href="{{ url_for('teacher_reports') }}" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;"><i class="bx bx-bar-chart"></i> View Reports</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">You haven't created any classes yet. Click "Create Class" above to set up your first batch!</p>
+        {% endif %}
+
+        <h3 class="mb-2"><i class="bx bx-slideshow text-gradient"></i> Live Demo Setup</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 16px;">Launch an interactive Journal or Ledger demo session to share real-time transaction postings with your classroom.</p>
+        <a href="{{ url_for('teacher_live_demo') }}" class="btn btn-primary"><i class="bx bx-play-circle"></i> Start Live Demo Session</a>
+    </div>
+
+    <!-- Quick Actions & Recent Assignments -->
+    <div class="flex-between gap-3" style="flex-direction: column; align-items: stretch;">
+        <div class="glass-card slide-up" style="animation-delay: 0.5s;">
+            <h3 class="mb-2"><i class="bx bx-cog text-gradient"></i> Teacher Tools</h3>
+            <div class="quick-actions">
+                <div class="action-card" data-href="{{ url_for('teacher_assignments') }}">
+                    <i class="bx bx-task"></i>
+                    <span>Assignments</span>
+                </div>
+                <div class="action-card" data-href="{{ url_for('teacher_question_bank') }}">
+                    <i class="bx bx-collection"></i>
+                    <span>Questions</span>
+                </div>
+                <div class="action-card" data-href="{{ url_for('teacher_reports') }}">
+                    <i class="bx bx-bar-chart-alt"></i>
+                    <span>Analytics</span>
+                </div>
+                <div class="action-card" data-href="{{ url_for('simulation_final_accounts') }}">
+                    <i class="bx bx-pie-chart-alt-2"></i>
+                    <span>Simulations</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.6s;">
+            <div class="flex-between mb-2">
+                <h3><i class="bx bx-timer text-gradient"></i> Active Assignments</h3>
+                <a href="{{ url_for('teacher_assignments') }}" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;"><i class="bx bx-plus"></i> New</a>
+            </div>
+            <div class="activity-feed">
+                {% for a in assignments %}
+                <div class="activity-item">
+                    <div class="activity-left">
+                        <div class="activity-icon"><i class="bx bx-file"></i></div>
+                        <div class="activity-details">
+                            <h4>{{ a.title }}</h4>
+                            <p>Due: {{ a.due_date }} • {{ a.max_marks }} Marks</p>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">No assignments created yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Class Modal -->
+<div class="modal-overlay" id="createClassModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="bx bx-book-add text-gradient"></i> Create a New Class</h3>
+            <button class="modal-close"><i class="bx bx-x"></i></button>
+        </div>
+        <form id="create-class-form">
+            <div class="form-group mb-2">
+                <label class="form-label" for="class-name">Class Name</label>
+                <input type="text" id="class-name" class="form-control" placeholder="e.g. Financial Accounting I" required>
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label" for="class-code-input">Class Code (Unique, e.g. ACC101)</label>
+                <input type="text" id="class-code-input" class="form-control" placeholder="ACC101" required uppercase>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="bx bx-check"></i> Create Class</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('create-class-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('class-name').value.trim();
+    const code = document.getElementById('class-code-input').value.trim();
+    try {
+        const res = await fetch('/api/class/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, code })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast(data.message, "success");
+            setTimeout(() => window.location.reload(), 1000);
+        } else {
+            showToast(data.message, "danger");
+        }
+    } catch (err) {
+        showToast("Error creating class.", "danger");
+    }
+});
+</script>
+{% endblock %}

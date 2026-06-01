@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block title %}Live Classroom Demo - Accounts.AI{% endblock %}
+
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <div class="profile-info">
+        <h1><i class="bx bx-slideshow text-gradient"></i> Live Classroom Demonstration Mode</h1>
+        <p>Conduct shared simulation sessions, push live voucher postings, broadcast teacher annotations, and synchronize student screens in real time.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-4" style="grid-template-columns: 2fr 1fr !important; gap: 24px;">
+    <!-- Left Column: Live Journal Voucher Entry & T-Account View -->
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="glass-card slide-up">
+            <div class="flex-between mb-3">
+                <h3><i class="bx bx-play-circle text-gradient"></i> Live Journal Voucher Entry</h3>
+                <span class="badge badge-danger pulse-glow"><i class="bx bxs-circle"></i> LIVE BROADCASTING</span>
+            </div>
+
+            <div class="table-responsive mb-3">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Voucher No.</th>
+                            <th>Date</th>
+                            <th>Account Title</th>
+                            <th class="text-right">Debit (₹)</th>
+                            <th class="text-right">Credit (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="demo-rows">
+                        <tr>
+                            <td><span class="badge badge-info">JV-2026-001</span></td>
+                            <td>16-May-2026</td>
+                            <td style="font-weight: 600;">Cash A/c</td>
+                            <td class="text-right" style="color: var(--success);">5,00,000.00</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>16-May-2026</td>
+                            <td style="padding-left: 32px; font-style: italic;">To Capital A/c</td>
+                            <td></td>
+                            <td class="text-right" style="color: var(--info);">5,00,000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex-between">
+                <button class="btn btn-secondary" onclick="addDemoRow()"><i class="bx bx-plus"></i> Simulate Next Voucher</button>
+                <button class="btn btn-primary" onclick="broadcastVoucher()"><i class="bx bx-broadcast"></i> Broadcast Voucher to Students</button>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up" style="animation-delay: 0.2s;">
+            <h3 class="mb-3"><i class="bx bx-table text-gradient"></i> Live Synchronized T-Account View</h3>
+            <div class="t-account-container mb-3">
+                <div class="t-account-header">Cash Account</div>
+                <div class="t-side t-side-dr">
+                    <div class="t-title"><span>Dr.</span><span>Amount</span></div>
+                    <div class="t-row"><span>To Capital A/c</span><span>₹5,00,000</span></div>
+                    <div class="t-row" id="demo-dr-new" style="display: none; color: var(--success);"><span>To Sales A/c</span><span>₹80,000</span></div>
+                </div>
+                <div class="t-side">
+                    <div class="t-title"><span>Cr.</span><span>Amount</span></div>
+                    <div class="t-row" id="demo-cr-new" style="display: none; color: var(--warning);"><span>By Purchases A/c</span><span>₹1,50,000</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Student Synchronization Panel & Teacher Annotations -->
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <!-- Connected Students -->
+        <div class="glass-card slide-up" style="animation-delay: 0.3s;">
+            <h3 class="mb-3"><i class="bx bx-group text-gradient"></i> Synced Student Screens</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px; max-height: 220px; overflow-y: auto;">
+                <div class="flex-between p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm); border-left: 3px solid var(--success);">
+                    <div class="flex-center gap-2">
+                        <div class="avatar" style="width:28px; height:28px; border-radius:50%; background:var(--accent-gradient); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700;">A</div>
+                        <span style="font-size: 0.9rem; font-weight: 600;">Aman Kumar</span>
+                    </div>
+                    <span class="badge badge-success" style="font-size: 0.65rem;">Synced Live</span>
+                </div>
+                <div class="flex-between p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm); border-left: 3px solid var(--success);">
+                    <div class="flex-center gap-2">
+                        <div class="avatar" style="width:28px; height:28px; border-radius:50%; background:var(--info); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700;">R</div>
+                        <span style="font-size: 0.9rem; font-weight: 600;">Rohan Gupta</span>
+                    </div>
+                    <span class="badge badge-success" style="font-size: 0.65rem;">Synced Live</span>
+                </div>
+                <div class="flex-between p-2" style="background: var(--bg-secondary); border-radius: var(--radius-sm); border-left: 3px solid var(--warning);">
+                    <div class="flex-center gap-2">
+                        <div class="avatar" style="width:28px; height:28px; border-radius:50%; background:var(--warning); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700;">S</div>
+                        <span style="font-size: 0.9rem; font-weight: 600;">Sneha Sharma</span>
+                    </div>
+                    <span class="badge badge-warning" style="font-size: 0.65rem;">Connecting...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Annotation Tool -->
+        <div class="glass-card slide-up" style="animation-delay: 0.4s; display: flex; flex-direction: column;">
+            <h3 class="mb-3"><i class="bx bx-edit text-gradient"></i> Teacher Live Annotations</h3>
+            <div class="form-group mb-3">
+                <label class="form-label" for="live-annotation">Type Classroom Note / Hint</label>
+                <textarea id="live-annotation" class="form-control" rows="3" placeholder="Notice how the debit to Purchases reduces cash instantly on your screens!"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="pushAnnotation()"><i class="bx bx-send"></i> Push Annotation to Students</button>
+        </div>
+
+        <!-- Classroom Assignment Quick Push -->
+        <div class="glass-card slide-up" style="animation-delay: 0.5s;">
+            <h3 class="mb-2"><i class="bx bx-task text-gradient"></i> Push Live Assignment</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 12px;">Instantly assign the current voucher set as a homework practice task.</p>
+            <button class="btn btn-secondary" onclick="showToast('Classroom assignment pushed successfully!', 'success')" style="width: 100%;"><i class="bx bx-cloud-upload"></i> Assign Current Set</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let demoStep = 1;
+
+function addDemoRow() {
+    const table = document.getElementById('demo-rows');
+    if (demoStep === 1) {
+        table.insertAdjacentHTML('beforeend', `
+            <tr class="slide-down">
+                <td><span class="badge badge-info">JV-2026-002</span></td>
+                <td>17-May-2026</td>
+                <td style="font-weight: 600;">Purchases A/c</td>
+                <td class="text-right" style="color: var(--success);">1,50,000.00</td>
+                <td></td>
+            </tr>
+            <tr class="slide-down">
+                <td></td>
+                <td>17-May-2026</td>
+                <td style="padding-left: 32px; font-style: italic;">To Cash A/c</td>
+                <td></td>
+                <td class="text-right" style="color: var(--info);">1,50,000.00</td>
+            </tr>
+        `);
+        document.getElementById('demo-cr-new').style.display = 'flex';
+        showToast("Simulated Cash Purchase voucher JV-2026-002!", "info");
+        demoStep++;
+    } else if (demoStep === 2) {
+        table.insertAdjacentHTML('beforeend', `
+            <tr class="slide-down">
+                <td><span class="badge badge-info">JV-2026-003</span></td>
+                <td>18-May-2026</td>
+                <td style="font-weight: 600;">Cash A/c</td>
+                <td class="text-right" style="color: var(--success);">80,000.00</td>
+                <td></td>
+            </tr>
+            <tr class="slide-down">
+                <td></td>
+                <td>18-May-2026</td>
+                <td style="padding-left: 32px; font-style: italic;">To Sales A/c</td>
+                <td></td>
+                <td class="text-right" style="color: var(--info);">80,000.00</td>
+            </tr>
+        `);
+        document.getElementById('demo-dr-new').style.display = 'flex';
+        showToast("Simulated Cash Sales voucher JV-2026-003!", "info");
+        demoStep++;
+    } else {
+        showToast("Demo voucher sequence completed.", "warning");
+    }
+}
+
+function broadcastVoucher() {
+    showToast("Live voucher broadcasted to 2 active student screens!", "success");
+}
+
+function pushAnnotation() {
+    const text = document.getElementById('live-annotation').value.trim();
+    if (!text) {
+        showToast("Please type an annotation first.", "warning");
+        return;
+    }
+    showToast(`Annotation Broadcasted: "${text}"`, "success");
+    document.getElementById('live-annotation').value = '';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Analytics - Accounts.AI ERP{% endblock %}
+{% block content %}
+<div class="profile-header slide-down" style="padding: 24px 32px;">
+    <h1><i class="bx bx-bar-chart-alt-2 text-gradient"></i> Dashboard Analytics</h1>
+    <p>Track student XP progression, accuracy trends, topic mastery, and business simulation profit trends.</p>
+</div>
+<div class="dashboard-grid mb-4">
+    <div class="glass-card stat-card slide-up">
+        <div class="stat-info">
+            <h3>Total XP Earned</h3>
+            <h2>1,450 XP</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--warning); background: rgba(245, 158, 11, 0.15);"><i class="bx bx-star"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.1s;">
+        <div class="stat-info">
+            <h3>Overall Accuracy</h3>
+            <h2>94.2%</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--success); background: rgba(16, 185, 129, 0.15);"><i class="bx bx-check-circle"></i></div>
+    </div>
+    <div class="glass-card stat-card slide-up" style="animation-delay: 0.2s;">
+        <div class="stat-info">
+            <h3>Modules Completed</h3>
+            <h2>12 / 18</h2>
+        </div>
+        <div class="stat-icon" style="color: var(--info); background: rgba(59, 130, 246, 0.15);"><i class="bx bx-book-bookmark"></i></div>
+    </div>
+</div>
+{% endblock %}

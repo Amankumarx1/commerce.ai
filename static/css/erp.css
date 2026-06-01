@@ -1,0 +1,6 @@
+/* ERP Module Layouts (Inventory, Payroll, Banking, Assets, GST) */
+.erp-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.1));
+    border-radius: var(--radius-lg);
+    padding: 32px;
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Early theme resolver -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <title>{% block title %}Accounts Learning & Simulation Portal{% endblock %}</title>
+    <meta name="description" content="Accounting Learning, Practice, and Simulation Platform for Students and Professionals.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- Chart.js & Marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Glassmorphism Navbar Component -->
+    {% include 'components/navbar.html' %}
+
+    {% if session.get('user_id') %}
+    <!-- Sidebar Overlay for Mobile Drawer -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <!-- Glassmorphism Sidebar Component -->
+    {% include 'components/sidebar.html' %}
+    <main class="main-content">
+    {% else %}
+    <main class="full-content">
+    {% endif %}
+
+        <!-- Flash Messages / Toast Container -->
+        <div class="toast-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="toast toast-{{ category }} slide-in">
+                            <span>{{ message }}</span>
+                            <i class="bx bx-x" style="cursor:pointer; font-size:1.2rem;"></i>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <!-- Command Palette Modal (Ctrl + K) -->
+        <div class="modal-overlay" id="commandPaletteModal">
+            <div class="modal-content" style="max-width: 600px; padding: 20px;">
+                <div class="flex-between mb-3">
+                    <div class="flex-center gap-2" style="width: 100%;">
+                        <i class="bx bx-search text-gradient" style="font-size: 1.5rem;"></i>
+                        <input type="text" id="cmd-input" class="form-control" placeholder="Search ERP modules, AI Copilot, or type a command... (Ctrl + K)" style="font-size: 1.1rem; border: none; background: transparent; box-shadow: none; padding: 8px 0; color: var(--text-primary);">
+                    </div>
+                    <button class="modal-close"><i class="bx bx-x" style="font-size: 1.5rem;"></i></button>
+                </div>
+                <div class="dropdown-divider mb-3"></div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Quick Navigation & Shortcuts</p>
+                <div class="cmd-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto;">
+                    <a href="{{ url_for('erp_inventory') }}" class="cmd-item flex-between p-2" style="border-radius: var(--radius-sm); color: var(--text-primary); text-decoration: none; background: var(--bg-secondary);">
+                        <div class="flex-center gap-2"><i class="bx bx-package text-info"></i> <span>Inventory Management</span></div>
+                        <span class="badge badge-info" style="font-size: 0.7rem;">G I</span>
+                    </a>
+                    <a href="{{ url_for('erp_payroll') }}" class="cmd-item flex-between p-2" style="border-radius: var(--radius-sm); color: var(--text-primary); text-decoration: none; background: var(--bg-secondary);">
+                        <div class="flex-center gap-2"><i class="bx bx-user-check text-warning"></i> <span>Payroll System</span></div>
+                        <span class="badge badge-warning" style="font-size: 0.7rem;">G P</span>
+                    </a>
+                    <a href="{{ url_for('erp_banking') }}" class="cmd-item flex-between p-2" style="border-radius: var(--radius-sm); color: var(--text-primary); text-decoration: none; background: var(--bg-secondary);">
+                        <div class="flex-center gap-2"><i class="bx bx-building-house text-success"></i> <span>Banking Module</span></div>
+                        <span class="badge badge-success" style="font-size: 0.7rem;">G B</span>
+                    </a>
+                    <a href="{{ url_for('ai_assistant_page') }}" class="cmd-item flex-between p-2" style="border-radius: var(--radius-sm); color: var(--text-primary); text-decoration: none; background: var(--bg-secondary);">
+                        <div class="flex-center gap-2"><i class="bx bx-bot text-gradient"></i> <span>Accounts.AI Copilot</span></div>
+                        <span class="badge badge-primary" style="font-size: 0.7rem;">Ctrl + Space</span>
+                    </a>
+                    <div class="cmd-item flex-between p-2" onclick="document.getElementById('commandPaletteModal').classList.remove('active'); document.getElementById('quickEntryModal').classList.add('active');" style="border-radius: var(--radius-sm); color: var(--text-primary); cursor: pointer; background: var(--bg-secondary);">
+                        <div class="flex-center gap-2"><i class="bx bx-plus-circle text-danger"></i> <span>Floating Quick-Entry Voucher Popup</span></div>
+                        <span class="badge badge-danger" style="font-size: 0.7rem;">Alt + V</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Quick-Entry Popup (Alt + V) -->
+        <div class="modal-overlay" id="quickEntryModal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header flex-between mb-3">
+                    <h3><i class="bx bx-bolt text-gradient"></i> Floating Quick-Entry Voucher</h3>
+                    <button class="modal-close"><i class="bx bx-x"></i></button>
+                </div>
+                <form id="quick-voucher-form">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Voucher Type</label>
+                        <select class="form-select bg-secondary text-white">
+                            <option value="Payment">Payment (F5)</option>
+                            <option value="Receipt">Receipt (F6)</option>
+                            <option value="Journal">Journal (F7)</option>
+                            <option value="Contra">Contra (F4)</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Debit Account</label>
+                        <input type="text" class="form-control" placeholder="e.g. Purchases A/c" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Credit Account</label>
+                        <input type="text" class="form-control" placeholder="e.g. Cash A/c" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Amount (₹)</label>
+                        <input type="number" class="form-control" placeholder="50000" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Narration</label>
+                        <input type="text" class="form-control" placeholder="Being goods purchased for cash">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="bx bx-check"></i> Post Live Voucher</button>
+                </form>
+            </div>
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.4/socket.io.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/journal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ledger.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/trial-balance.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+
+    {% if session.get('user_id') %}
+    <script>
+        const socket = io({
+            transports: ['websocket', 'polling']
+        });
+        socket.on('connect', () => {
+            console.log('[WebSocket] Connected to Accounts.AI Real-Time Server');
+            socket.emit('join', { 
+                user_id: {{ session.get('user_id') }},
+                role: '{{ session.get('user_role') }}'
+            });
+        });
+        
+        socket.on('dashboard_update', (data) => {
+            console.log('[WebSocket] Received live dashboard update signal:', data);
+            if (typeof window.fetchDashboardData === 'function') {
+                window.fetchDashboardData();
+            }
+        });
+        
+        socket.on('teacher_update', (data) => {
+            console.log('[WebSocket] Teacher monitor update signal received');
+            if (typeof window.fetchTeacherDashboardData === 'function') {
+                window.fetchTeacherDashboardData();
+            } else {
+                // fallback reload if view logic is not present
+                setTimeout(() => window.location.reload(), 1000);
+            }
+        });
+        
+        socket.on('parent_update', (data) => {
+            console.log('[WebSocket] Parent monitor update signal received');
+            if (typeof window.fetchParentDashboardData === 'function') {
+                window.fetchParentDashboardData();
+            } else {
+                setTimeout(() => window.location.reload(), 1000);
+            }
+        });
+        
+        socket.on('admin_update', (data) => {
+            console.log('[WebSocket] Admin system update signal received');
+            if (typeof window.fetchAdminDashboardData === 'function') {
+                window.fetchAdminDashboardData();
+            } else {
+                setTimeout(() => window.location.reload(), 1000);
+            }
+        });
+
+        async function handleCompanySwitch(companyId) {
+            try {
+                const res = await fetch('/api/company/switch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ company_id: parseInt(companyId) })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.reload();
+                } else {
+                    alert(data.error || 'Failed to switch company');
+                }
+            } catch (err) {
+                console.error('Error switching company:', err);
+            }
+        }
+    </script>
+    {% endif %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
